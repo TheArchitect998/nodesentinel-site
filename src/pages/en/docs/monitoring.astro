@@ -1,0 +1,47 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import CodeBlock from '../../../components/CodeBlock.astro';
+---
+
+<DocsLayout lang="en" title="Monitoring and history" description="Configure sensor alerts, reachability reports, host process monitoring, history, and backups in NodeSentinel.">
+  <p>This guide walks through the monitoring and recovery features in NodeSentinel v2.4.4. Dashboard settings are available under <strong>Notifications</strong>, <strong>Reachability</strong>, <strong>History</strong>, and <strong>Settings</strong>.</p>
+
+  <h2>Per-sensor temperature alerts</h2>
+  <ol>
+    <li>Make sure the host agent reports temperature readings. If needed, enable the relevant hardware source using the <a href="/en/docs/docker/">Docker guide</a>.</li>
+    <li>In the dashboard, open <strong>Notifications → Temperature and daily report</strong> and enable temperature alerts. Start by setting a general threshold for each host.</li>
+    <li>Under <strong>Per-sensor alert rules</strong>, enable individual sensors and override their thresholds. Set the reset threshold lower than the alert threshold to prevent repeated transitions around one value.</li>
+    <li>Set the minimum time above the alert threshold and the recovery time below the reset threshold. The alert and recovery notification are sent only after their respective durations elapse.</li>
+  </ol>
+  <p>You can optionally enable the sensor baseline. The temperature must then also exceed the configured minimum deviation from the average over the selected period. Enable at least one notification provider and use its test message to verify delivery.</p>
+
+  <h2>Reachability checks and daily reports</h2>
+  <ol>
+    <li>Open <strong>Reachability</strong> and add a check. Supported types are HTTP/HTTPS, TCP, DNS, and ping. HTTP checks also validate the TLS certificate.</li>
+    <li>Enable <strong>Notify on outage</strong> if required. A check is considered down after two consecutive failures.</li>
+    <li>Under <strong>Notifications → Temperature and daily report</strong>, enable the daily report and choose a time in the dashboard process time zone. A separate report then summarizes active checks over the previous 24 hours.</li>
+  </ol>
+  <p>The reachability report shows sample coverage, successful checks, availability, average latency, and current or resolved outages. Unchecking the <strong>Enabled</strong> box pauses a check without deleting its configuration. Paused and removed checks are not run and are omitted from the report.</p>
+
+  <h2>Host processes outside containers</h2>
+  <p>Process monitoring is opt-in and configured on each agent host. Provide a comma-separated list of display names and exact Linux process names:</p>
+  <CodeBlock lang="en" title="Example" language="env" code={`NODESENTINEL_MONITORED_PROCESSES=duplicati=duplicati-server,nextcloud=php-fpm|apache2`} />
+  <p>For a Docker agent, add the variables to its Compose file. The supplied agent Compose stack already mounts <code>/proc</code> read-only at <code>/host/proc</code>:</p>
+  <CodeBlock lang="en" title="compose.agent.yaml" language="yaml" code={`environment:
+  NODESENTINEL_MONITORED_PROCESSES: "duplicati=duplicati-server,nextcloud=php-fpm|apache2"
+  HOST_PROC: /host/proc`} />
+  <p>Restart the agent on that host to apply the configuration:</p>
+  <CodeBlock lang="en" code={`docker compose -f compose.agent.yaml up -d agent`} />
+  <p>The dashboard overview shows process state, count, CPU, and memory. In <strong>History</strong>, select process history and export the filtered data as CSV. History starts accumulating after monitoring is enabled and is retained for 30 days.</p>
+
+  <h2>Create and restore backups</h2>
+  <ul>
+    <li>NodeSentinel creates a backup at startup and once per day, retaining the latest seven archives.</li>
+    <li>Create or download a manual backup under <strong>Settings → Backups</strong>.</li>
+    <li>To restore, select an archive and schedule it with the restore button. The archive is validated and applied at the next startup.</li>
+  </ul>
+  <div class="callout warning">
+    <strong>Keep backups confidential</strong>
+    <p>Archives include settings and notification credentials and are not encrypted. Protect downloaded copies and back up the dashboard state directory or the Docker <code>dashboard-state</code> volume.</p>
+  </div>
+</DocsLayout>

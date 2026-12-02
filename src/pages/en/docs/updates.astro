@@ -7,6 +7,31 @@ import CodeBlock from '../../../components/CodeBlock.astro';
   <h2>Before every update</h2>
   <ol><li>Review the release notes on GitHub.</li><li>Back up the dashboard state directory, including <code>settings.json</code> and both SQLite databases.</li><li>For Docker, check the project name and the <code>dashboard-state</code> volume in use.</li><li>Update one representative agent first or test in a staging instance.</li></ol>
 
+  <h2>Update to v2.4.4</h2>
+  <p>Update the dashboard and agents to the same release tag. The Docker images are <code>thearchitect998/nodesentinel:2.4.4</code> and <code>thearchitect998/nodesentinel-agent:2.4.4</code>. Use these tags after v2.4.4 has been published on Docker Hub.</p>
+  <ol>
+    <li>Before updating, create a backup under <strong>Settings → Backups</strong> and keep the existing state volume and Compose project name.</li>
+    <li>Set the image tags in the <code>.env</code> file beside the Compose files:</li>
+  </ol>
+  <CodeBlock lang="en" title=".env" language="env" code={`NODESENTINEL_DASHBOARD_IMAGE=thearchitect998/nodesentinel:2.4.4
+NODESENTINEL_AGENT_IMAGE=thearchitect998/nodesentinel-agent:2.4.4`} />
+  <CodeBlock lang="en" code={`docker compose pull dashboard
+docker compose up -d dashboard
+
+# On each agent host:
+docker compose -f compose.agent.yaml pull agent
+docker compose -f compose.agent.yaml up -d agent
+docker compose -f compose.agent.yaml ps`} />
+  <p>The database migration for the new check results runs automatically when the dashboard starts. Do not remove the state volume. Afterwards, verify login, agent connections, and reachability checks; existing checks and measurements are retained. See the <a href="/en/docs/monitoring/">monitoring guide</a> for instructions on enabling the new features.</p>
+  <p>For native installations, back up state first, check out the release tag, and rebuild the binary:</p>
+  <CodeBlock lang="en" code={`cd /opt/nodesentinel
+git fetch --tags
+git checkout v2.4.4
+mkdir -p bin
+go build -o bin/nodesentinel ./cmd/nodesentinel
+sudo systemctl restart nodesentinel.service
+sudo systemctl restart nodesentinel-agent.service`} />
+
   <h2>Docker Compose</h2>
   <CodeBlock lang="en" code={`git pull --ff-only
 docker compose pull
