@@ -12,6 +12,31 @@ import CodeBlock from '../../components/CodeBlock.astro';
     <li>Aktualisiere zuerst einen repräsentativen Agenten oder teste in einer Staging-Instanz.</li>
   </ol>
 
+  <h2>Update auf v2.4.4</h2>
+  <p>Aktualisiere Dashboard und Agent auf denselben Release-Tag. Die Docker-Images sind <code>thearchitect998/nodesentinel:2.4.4</code> und <code>thearchitect998/nodesentinel-agent:2.4.4</code>. Verwende die Tags erst, sobald v2.4.4 auf Docker Hub veröffentlicht wurde.</p>
+  <ol>
+    <li>Erstelle vor dem Update unter <strong>Einstellungen → Backups</strong> ein Backup und behalte das bestehende State-Volume sowie den Compose-Projektnamen.</li>
+    <li>Setze die Image-Tags in der <code>.env</code>-Datei neben den Compose-Dateien:</li>
+  </ol>
+  <CodeBlock title=".env" language="env" code={`NODESENTINEL_DASHBOARD_IMAGE=thearchitect998/nodesentinel:2.4.4
+NODESENTINEL_AGENT_IMAGE=thearchitect998/nodesentinel-agent:2.4.4`} />
+  <CodeBlock code={`docker compose pull dashboard
+docker compose up -d dashboard
+
+# Auf jedem Agent-Host:
+docker compose -f compose.agent.yaml pull agent
+docker compose -f compose.agent.yaml up -d agent
+docker compose -f compose.agent.yaml ps`} />
+  <p>Die Datenbankmigration für die neuen Prüfergebnisse läuft beim Dashboard-Start automatisch. Lösche das State-Volume nicht. Prüfe danach Anmeldung, Agent-Verbindungen und Erreichbarkeitsprüfungen; bestehende Checks und Messdaten bleiben erhalten. Weitere Schritte zum Aktivieren der neuen Funktionen stehen in der <a href="/docs/monitoring/">Monitoring-Anleitung</a>.</p>
+  <p>Für native Installationen sichere zuerst den State, wechsle dann auf das Release-Tag und baue das Binary neu:</p>
+  <CodeBlock code={`cd /opt/nodesentinel
+git fetch --tags
+git checkout v2.4.4
+mkdir -p bin
+go build -o bin/nodesentinel ./cmd/nodesentinel
+sudo systemctl restart nodesentinel.service
+sudo systemctl restart nodesentinel-agent.service`} />
+
   <h2>Docker Compose</h2>
   <CodeBlock code={`git pull --ff-only
 docker compose pull

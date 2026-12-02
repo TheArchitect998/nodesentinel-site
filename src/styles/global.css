@@ -207,10 +207,12 @@ img, svg { display: block; }
 .roadmap-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .roadmap-status { display: inline-flex; padding: 5px 9px; border: 1px solid; border-radius: 99px; font-size: 9px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
 .status-current { border-color: rgba(131,245,177,.34); background: rgba(131,245,177,.1); color: var(--accent); }
+.status-done { border-color: rgba(131,245,177,.34); background: rgba(131,245,177,.1); color: var(--accent); }
 .status-planned { border-color: rgba(113,174,255,.3); background: rgba(113,174,255,.09); color: #8cbcff; }
 .status-outlook { border-color: rgba(188,159,255,.28); background: rgba(188,159,255,.08); color: #c5aff1; }
 .status-blocked { border-color: rgba(243,200,107,.28); background: rgba(243,200,107,.08); color: var(--warning); }
 i.status-current { background: var(--accent); }
+i.status-done { background: var(--accent); }
 i.status-planned { background: #8cbcff; }
 i.status-outlook { background: #c5aff1; }
 i.status-blocked { background: var(--warning); }

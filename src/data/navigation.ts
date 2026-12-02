@@ -29,6 +29,7 @@ export const docsNavigation: NavigationGroup[] = [
     label: 'Betrieb',
     items: [
       { href: '/docs/konfiguration/', label: 'Konfiguration' },
+      { href: '/docs/monitoring/', label: 'Monitoring und Verlauf' },
       { href: '/docs/benachrichtigungen/', label: 'Benachrichtigungen' },
       { href: '/docs/sicherheit/', label: 'Sicherheit' },
       { href: '/docs/aktualisierung/', label: 'Aktualisierung' },
@@ -59,6 +60,7 @@ export const englishDocsNavigation: NavigationGroup[] = [
     label: 'Operations',
     items: [
       { href: '/en/docs/configuration/', label: 'Configuration' },
+      { href: '/en/docs/monitoring/', label: 'Monitoring and history' },
       { href: '/en/docs/notifications/', label: 'Notifications' },
       { href: '/en/docs/security/', label: 'Security' },
       { href: '/en/docs/updates/', label: 'Updates' },

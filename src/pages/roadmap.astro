@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 ---
 
-<BaseLayout title="Roadmap – NodeSentinel" description="Geplante Funktionen und Entwicklungsrichtungen von NodeSentinel: stabilere Live-Ansichten, bessere Verläufe, Backups und native Desktop- und Mobilclients.">
+<BaseLayout title="Roadmap – NodeSentinel" description="Aktueller Entwicklungsstand und geplante Funktionen von NodeSentinel, einschließlich Monitoring, Backups und nativen Clients.">
   <section class="roadmap-hero">
     <div class="shell">
       <p class="eyebrow">Die nächsten Schritte</p>
@@ -11,6 +11,7 @@ import Icon from '../components/Icon.astro';
       <p>Diese Roadmap zeigt die aktuelle Entwicklungsrichtung. Reihenfolge und Umfang können sich mit Nutzerfeedback, Sicherheitsanforderungen und technischen Erkenntnissen ändern.</p>
       <div class="roadmap-legend" aria-label="Bedeutung der Statusangaben">
         <span><i class="status-current"></i>In Arbeit</span>
+        <span><i class="status-done"></i>Umgesetzt in v2.4.4</span>
         <span><i class="status-planned"></i>Geplant</span>
         <span><i class="status-outlook"></i>Ausblick</span>
         <span><i class="status-blocked"></i>Aktuell blockiert</span>
@@ -26,8 +27,8 @@ import Icon from '../components/Icon.astro';
           <div><p class="eyebrow">Zuerst</p><h2>Stabilität und bessere Bedienung</h2><p>Die tägliche Nutzung soll ruhig, schnell und übersichtlich bleiben.</p></div>
         </div>
         <div class="roadmap-grid">
-          <article class="roadmap-card"><span class="roadmap-status status-planned">Geplant</span><h3>Stabile Live-Aktualisierung</h3><p>Neue Messwerte sollen ohne Flackern geladen werden. Scrollposition, geöffnete Bereiche, Fokus und Auswahl bleiben erhalten.</p></article>
-          <article class="roadmap-card"><span class="roadmap-status status-planned">Geplant</span><h3>Präzisere Verlaufsdaten</h3><p>Feinere Zeiträume, mehrere Temperatursensoren, exakte Werte beim Überfahren und klar getrennte System- sowie Containeransichten.</p></article>
+          <article class="roadmap-card"><span class="roadmap-status status-done">Umgesetzt in v2.4.4</span><h3>Stabile Live-Aktualisierung</h3><p>Browser-Regressionstests sichern Scrollposition, Fokus, geöffnete Bereiche und laufende Änderungen während der Aktualisierung.</p></article>
+          <article class="roadmap-card"><span class="roadmap-status status-done">Umgesetzt in v2.4.4</span><h3>Präzisere Verlaufsdaten</h3><p>Temperatur-, Container- und Prozessverläufe zeigen Messlücken und lassen sich gezielt filtern und als CSV exportieren.</p></article>
           <article class="roadmap-card"><span class="roadmap-status status-planned">Geplant</span><h3>Mehr Übersicht</h3><p>Größere und responsive Kacheln, dauerhaft auswählbare Kacheln sowie Download ausgewählter Statistikdaten.</p></article>
           <article class="roadmap-card"><span class="roadmap-status status-planned">Geplant</span><h3>React + TypeScript</h3><p>Schrittweise Migration des Frontends, damit komplexe Ansichten komponentenbasiert, typgesichert und langfristig wartbar bleiben.</p></article>
         </div>
@@ -39,9 +40,10 @@ import Icon from '../components/Icon.astro';
           <div><p class="eyebrow">Danach</p><h2>Mehr Daten und verlässlicher Betrieb</h2><p>Weitere Quellen, längere Aufbewahrung und sichere Wiederherstellung.</p></div>
         </div>
         <div class="roadmap-grid">
-          <article class="roadmap-card"><span class="roadmap-status status-planned">Geplant</span><h3>Nicht-Docker-Anwendungen</h3><p>Ausgewählte native Dienste und Programme wie Duplicati oder Nextcloud mit Prozessstatus sowie CPU- und RAM-Verlauf überwachen.</p></article>
-          <article class="roadmap-card"><span class="roadmap-status status-planned">Geplant</span><h3>Konfigurierbare Aufbewahrung</h3><p>Längere Speicherung von Ereignissen und Berichten mit individuell wählbaren Aufbewahrungszeiten.</p></article>
-          <article class="roadmap-card"><span class="roadmap-status status-planned">Geplant</span><h3>Backups und Wiederherstellung</h3><p>Automatische Sicherungen von Einstellungen und Historie mit einem dokumentierten und getesteten Wiederherstellungsablauf.</p></article>
+          <article class="roadmap-card"><span class="roadmap-status status-done">Umgesetzt in v2.4.4</span><h3>Nicht-Docker-Anwendungen</h3><p>Ausgewählte Host-Prozesse werden mit Status, Anzahl, CPU und Arbeitsspeicher überwacht; Prozessverläufe sind verfügbar.</p></article>
+          <article class="roadmap-card"><span class="roadmap-status status-current">In Arbeit</span><h3>Konfigurierbare Aufbewahrung</h3><p>Ereignisse und Berichte haben konfigurierbare Aufbewahrung. Metrik- und Prozessverläufe bleiben derzeit 30 Tage erhalten.</p></article>
+          <article class="roadmap-card"><span class="roadmap-status status-done">Umgesetzt in v2.4.4</span><h3>Backups und Wiederherstellung</h3><p>Automatische und manuelle Backups, Download sowie validierte Wiederherstellung beim nächsten Start.</p></article>
+          <article class="roadmap-card"><span class="roadmap-status status-done">Umgesetzt in v2.4.4</span><h3>Tägliche Erreichbarkeitsberichte</h3><p>Abdeckung, Verfügbarkeit, Antwortzeiten und Ausfallverläufe aktiver Prüfungen werden täglich zusammengefasst.</p></article>
           <article class="roadmap-card"><span class="roadmap-status status-current">In Arbeit</span><h3>Installation und Releases</h3><p>Vorbereitete Images und ein eigener Website-Changelog sind verfügbar. Als Nächstes folgen verbindliche CI-Prüfungen und ein weiter vereinheitlichter Release-Prozess.</p></article>
         </div>
       </div>

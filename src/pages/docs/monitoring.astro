@@ -1,0 +1,47 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+---
+
+<DocsLayout title="Monitoring und Verlauf" description="Sensoralarme, Erreichbarkeitsberichte, Host-Prozessmonitoring, Verlaufsdaten und Backups in NodeSentinel einrichten.">
+  <p>Diese Anleitung führt durch die Monitoring- und Wiederherstellungsfunktionen von NodeSentinel v2.4.4. Die Dashboard-Einstellungen findest du in den Bereichen <strong>Benachrichtigungen</strong>, <strong>Erreichbarkeit</strong>, <strong>Verlauf</strong> und <strong>Einstellungen</strong>.</p>
+
+  <h2>Sensorbezogene Temperaturalarme</h2>
+  <ol>
+    <li>Stelle sicher, dass der Agent des Hosts Temperaturwerte meldet. Aktiviere bei Bedarf die jeweilige Hardwarequelle gemäß der <a href="/docs/docker/">Docker-Anleitung</a>.</li>
+    <li>Öffne im Dashboard <strong>Benachrichtigungen → Temperatur und Tagesbericht</strong> und aktiviere Temperaturwarnungen. Lege zunächst einen allgemeinen Grenzwert pro Host fest.</li>
+    <li>Unter <strong>Sensorbezogene Alarmregeln</strong> kannst du einzelne Sensoren aktivieren und Grenzwerte überschreiben. Setze den Rücksetzgrenzwert niedriger als den Alarmgrenzwert, damit die Regel nicht nahe einem einzelnen Wert pendelt.</li>
+    <li>Lege die Mindestdauer über dem Alarmgrenzwert und die Erholungsdauer unter dem Rücksetzgrenzwert fest. Alarm und Entwarnung werden erst nach Ablauf der jeweiligen Dauer ausgelöst.</li>
+  </ol>
+  <p>Optional kannst du den Sensor-Basiswert aktivieren. Dann muss die Temperatur zusätzlich um die konfigurierte Mindestabweichung vom Mittelwert des gewählten Zeitraums abweichen. Aktiviere mindestens einen Benachrichtigungskanal; Änderungen lassen sich mit der Testnachricht prüfen.</p>
+
+  <h2>Erreichbarkeitsprüfungen und Tagesberichte</h2>
+  <ol>
+    <li>Öffne <strong>Erreichbarkeit</strong> und füge eine Prüfung hinzu. Unterstützt werden HTTP/HTTPS, TCP, DNS und Ping. HTTP prüft auch das TLS-Zertifikat.</li>
+    <li>Aktiviere bei Bedarf <strong>Bei Ausfall benachrichtigen</strong>. Eine Prüfung gilt nach zwei aufeinanderfolgenden Fehlschlägen als ausgefallen.</li>
+    <li>Unter <strong>Benachrichtigungen → Temperatur und Tagesbericht</strong> aktiviere den Tagesbericht und wähle eine Uhrzeit in der Zeitzone des Dashboard-Prozesses. Ein separater Bericht fasst dann die letzten 24 Stunden aktiver Prüfungen zusammen.</li>
+  </ol>
+  <p>Der Erreichbarkeitsbericht zeigt Messabdeckung, erfolgreiche Prüfungen, Verfügbarkeit, mittlere Antwortzeit und aktuelle oder behobene Ausfälle. Ein Häkchen in der Spalte <strong>Aktiv</strong> pausiert eine Prüfung, ohne ihre Konfiguration zu löschen. Pausierte und entfernte Prüfungen werden nicht geprüft und erscheinen nicht im Bericht.</p>
+
+  <h2>Host-Prozesse außerhalb von Containern</h2>
+  <p>Prozessmonitoring wird auf dem Agenten-Host opt-in konfiguriert. Trage eine durch Kommas getrennte Liste aus Anzeigename und exakten Linux-Prozessnamen ein:</p>
+  <CodeBlock title="Beispiel" language="env" code={`NODESENTINEL_MONITORED_PROCESSES=duplicati=duplicati-server,nextcloud=php-fpm|apache2`} />
+  <p>Bei einem Docker-Agenten ergänze die Variablen in der Agent-Compose-Datei. Der bereitgestellte Compose-Stack bindet <code>/proc</code> bereits schreibgeschützt nach <code>/host/proc</code> ein:</p>
+  <CodeBlock title="compose.agent.yaml" language="yaml" code={`environment:
+  NODESENTINEL_MONITORED_PROCESSES: "duplicati=duplicati-server,nextcloud=php-fpm|apache2"
+  HOST_PROC: /host/proc`} />
+  <p>Starte den Agenten auf dem jeweiligen Host neu, damit die Konfiguration übernommen wird:</p>
+  <CodeBlock code={`docker compose -f compose.agent.yaml up -d agent`} />
+  <p>Der Dashboard-Überblick zeigt Status, Prozessanzahl, CPU und Speicher. Unter <strong>Verlauf</strong> kannst du Prozessverläufe auswählen und zusammen mit den gefilterten Daten als CSV exportieren. Neue Verläufe entstehen erst nach Aktivierung; Prozesshistorien werden 30 Tage aufbewahrt.</p>
+
+  <h2>Backups erstellen und wiederherstellen</h2>
+  <ul>
+    <li>NodeSentinel erstellt ein Backup beim Start und täglich. Die sieben neuesten Archive bleiben erhalten.</li>
+    <li>Ein manuelles Backup kannst du unter <strong>Einstellungen → Backups</strong> erstellen und herunterladen.</li>
+    <li>Wähle für eine Wiederherstellung ein Archiv aus und plane sie über die Wiederherstellungs-Schaltfläche. Das Archiv wird validiert und beim nächsten Start eingespielt.</li>
+  </ul>
+  <div class="callout warning">
+    <strong>Backups vertraulich behandeln</strong>
+    <p>Archive enthalten Einstellungen und Benachrichtigungszugangsdaten und sind nicht verschlüsselt. Bewahre Downloads geschützt auf und sichere das Dashboard-State-Verzeichnis beziehungsweise das Docker-Volume <code>dashboard-state</code>.</p>
+  </div>
+</DocsLayout>
