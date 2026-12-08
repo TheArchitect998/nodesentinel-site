@@ -31,6 +31,13 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-US', { year: 'n
 
   <section class="section changelog-section">
     <div class="shell changelog-list">
+      <article class="changelog-entry">
+        <div class="changelog-version"><span>v2.4.5</span><b>In preparation</b></div>
+        <div>
+          <h2>OIDC, user management, and history</h2>
+          <p>Optional OIDC sign-in for pre-provisioned users, administrator roles, and server assignments. History charts can be selected per user in the browser; the measurement table has been removed while chart printing and CSV export remain. The separate reachability notification was redesigned; CI checks Go, browser tests, and multi-architecture image builds without publishing.</p>
+        </div>
+      </article>
       {releases.map((release, index) => (
         <article class="changelog-entry">
           <div class="changelog-version">

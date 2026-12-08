@@ -29,6 +29,13 @@ const releases = [
 
   <section class="section changelog-section">
     <div class="shell changelog-list">
+      <article class="changelog-entry">
+        <div class="changelog-version"><span>v2.4.5</span><b>In Vorbereitung</b></div>
+        <div>
+          <h2>OIDC, Nutzerverwaltung und Verlaufsansicht</h2>
+          <p>Optionale OIDC-Anmeldung für vorab angelegte Nutzer, Administratorrollen und gezielte Serverzuweisungen. Verlaufskacheln lassen sich pro Nutzer im Browser auswählen; die Messwerttabelle entfällt, Diagrammdruck und CSV-Export bleiben. Die separate Erreichbarkeitsmeldung wurde überarbeitet; CI prüft Go, Browser und Multi-Architektur-Image-Builds ohne Veröffentlichung.</p>
+        </div>
+      </article>
       {releases.map((release, index) => (
         <article class="changelog-entry">
           <div class="changelog-version">

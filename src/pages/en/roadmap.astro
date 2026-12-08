@@ -29,7 +29,8 @@ import Icon from '../../components/Icon.astro';
         <div class="roadmap-grid">
           <article class="roadmap-card"><span class="roadmap-status status-done">Completed in v2.4.4</span><h3>Stable live updates</h3><p>Browser regression tests protect scroll position, focus, expanded sections, and in-progress changes during refreshes.</p></article>
           <article class="roadmap-card"><span class="roadmap-status status-done">Completed in v2.4.4</span><h3>More detailed history</h3><p>Temperature, container, and process history expose missing samples and can be filtered and exported as CSV.</p></article>
-          <article class="roadmap-card"><span class="roadmap-status status-planned">Planned</span><h3>A clearer overview</h3><p>Larger responsive cards, persistent card selection, and selective downloads of statistics.</p></article>
+          <article class="roadmap-card"><span class="roadmap-status status-current">v2.4.5 in preparation</span><h3>Select history charts</h3><p>Show or hide individual history charts, with preferences stored per user in the browser. Chart printing and CSV export remain available.</p></article>
+          <article class="roadmap-card"><span class="roadmap-status status-planned">Planned</span><h3>A clearer overview</h3><p>Larger responsive cards and selective downloads of statistics.</p></article>
           <article class="roadmap-card"><span class="roadmap-status status-planned">Planned</span><h3>React + TypeScript</h3><p>A gradual frontend migration so complex views can remain component-based, type-safe, and maintainable over time.</p></article>
         </div>
       </div>
@@ -44,7 +45,7 @@ import Icon from '../../components/Icon.astro';
           <article class="roadmap-card"><span class="roadmap-status status-current">In progress</span><h3>Configurable retention</h3><p>Event and report retention can be configured. Metric and process history are currently kept for 30 days.</p></article>
           <article class="roadmap-card"><span class="roadmap-status status-done">Completed in v2.4.4</span><h3>Backups and recovery</h3><p>Automatic and manual backups, downloads, and validated recovery at the next startup.</p></article>
           <article class="roadmap-card"><span class="roadmap-status status-done">Completed in v2.4.4</span><h3>Daily reachability reports</h3><p>Daily summaries cover active checks, availability, latency, sample coverage, and outage history.</p></article>
-          <article class="roadmap-card"><span class="roadmap-status status-current">In progress</span><h3>Installation and releases</h3><p>Prebuilt images and a dedicated website changelog are available. Next come required CI checks and further standardization of the release process.</p></article>
+          <article class="roadmap-card"><span class="roadmap-status status-current">In progress</span><h3>Installation and releases</h3><p>CI for Go, browser tests, and multi-architecture Docker builds is prepared for v2.4.5. Linting and release process standardization remain open.</p></article>
         </div>
       </div>
 
@@ -72,11 +73,11 @@ import Icon from '../../components/Icon.astro';
       <div class="roadmap-group">
         <div class="roadmap-group-heading">
           <span class="roadmap-number">04</span>
-          <div><p class="eyebrow">Long-term</p><h2>Collaboration and secure sign-in</h2></div>
+          <div><p class="eyebrow">v2.4.5 in preparation</p><h2>Collaboration and secure sign-in</h2></div>
         </div>
         <div class="roadmap-grid">
-          <article class="roadmap-card"><span class="roadmap-status status-outlook">Long-term</span><h3>Multiple users</h3><p>Separate accounts and roles for households, teams, or shared infrastructure.</p></article>
-          <article class="roadmap-card"><span class="roadmap-status status-outlook">Long-term</span><h3>OAuth and OIDC</h3><p>Sign in through existing identity providers such as Authentik or Authelia without removing local sign-in.</p></article>
+          <article class="roadmap-card"><span class="roadmap-status status-current">v2.4.5 in preparation</span><h3>Multiple users</h3><p>Administrators provision accounts, roles, and server assignments. Users can monitor only their assigned servers.</p></article>
+          <article class="roadmap-card"><span class="roadmap-status status-current">v2.4.5 in preparation</span><h3>OIDC</h3><p>Optional sign-in through an OIDC identity provider; local password sign-in remains available for administrators.</p></article>
         </div>
       </div>
 

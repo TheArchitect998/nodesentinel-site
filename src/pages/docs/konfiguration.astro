@@ -24,6 +24,24 @@ import CodeBlock from '../../components/CodeBlock.astro';
 # oder mit Compose:
 docker compose restart dashboard`} />
 
+  <h2 id="oidc">OIDC-Anmeldung und Nutzerverwaltung (v2.4.5)</h2>
+  <p>OIDC ist optional. Das bestehende lokale Passwort bleibt als Notfall-Administratorzugang bestehen. Ohne OIDC-Konfiguration funktioniert die lokale Anmeldung weiterhin unverändert.</p>
+  <ol>
+    <li>Registriere NodeSentinel beim Identitätsdienst als OIDC-Client für den Authorization-Code-Flow mit PKCE S256 und die Scopes <code>openid</code>, <code>email</code> und <code>profile</code>. Hinterlege die genaue Callback-URL <code>https://monitor.example.com/api/auth/oidc/callback</code>. Der Anbieter muss eine verifizierte E-Mail-Adresse (<code>email_verified</code>) im ID-Token liefern.</li>
+    <li>Setze auf dem Dashboard alle vier folgenden Umgebungsvariablen. Issuer und Callback müssen HTTPS verwenden; HTTP ist nur für <code>localhost</code>, <code>127.0.0.1</code> oder <code>::1</code> erlaubt. Ersetze die Platzhalter durch deine Werte.</li>
+  </ol>
+  <CodeBlock title=".env" language="env" code={`NODESENTINEL_OIDC_ISSUER_URL=https://identity.example.com
+NODESENTINEL_OIDC_CLIENT_ID=nodesentinel
+NODESENTINEL_OIDC_CLIENT_SECRET=replace-with-client-secret
+NODESENTINEL_OIDC_REDIRECT_URL=https://monitor.example.com/api/auth/oidc/callback`} />
+  <p>Eine unvollständige OIDC-Konfiguration verhindert den Start. Beim bereitgestellten Compose-Stack stehen diese Werte in der geschützten <code>.env</code> neben <code>compose.yaml</code>; schütze die Datei mit <code>chmod 600 .env</code> und committe sie nicht. Nach Änderungen den Container mit <code>docker compose up -d dashboard</code> neu erstellen; ein bloßer Restart übernimmt keine geänderten Compose-Umgebungsvariablen. Bei nativer Installation die Variablen in der geschützten systemd-Dienstumgebung setzen und den Dienst neu starten.</p>
+  <ol start="3">
+    <li>Melde dich lokal als Administrator an und lege unter <strong>Nutzerverwaltung</strong> die verifizierte E-Mail-Adresse vorab an. Wähle Rolle, Status und für normale Nutzer die zugewiesenen Server.</li>
+    <li>Der Nutzer meldet sich über <strong>Mit OIDC anmelden</strong> an. Bei der ersten erfolgreichen Anmeldung wird das Konto an die Identität des Anbieters gebunden.</li>
+  </ol>
+  <p>Administratoren haben Zugriff auf alle konfigurierten Server und Einstellungen. Normale Nutzer sehen ausschließlich zugewiesene Server, deren Verlauf und Ereignisse; sie können weder Server hinzufügen noch globale Einstellungen ändern. Zuweisungs- und Rollenänderungen sowie Deaktivierungen gelten bei der nächsten API-Anfrage. Änderungen an Agenten selbst bleiben Aufgabe des Administrators in der Dashboard-Konfiguration.</p>
+  <div class="callout warning"><strong>Identität und Zugang schützen</strong><p>Schütze Client-Secret, lokale Administratoranmeldung und State-Verzeichnis. OIDC-Nutzer und ihre Identitätsbindung liegen in den Einstellungen; Backups enthalten sensible Daten. Sitzungen liegen im Arbeitsspeicher und enden bei einem Dashboard-Neustart. Weitere Hinweise zu HTTPS und vertrauenswürdigen Proxys stehen unter <a href="/docs/reverse-proxy/">HTTPS &amp; Proxy</a>.</p></div>
+
   <h2>Systemmetriken und Historie</h2>
   <p>Ressourcen werden einmal pro Minute gespeichert und 30 Tage aufbewahrt. Der Browser aktualisiert die Ansicht alle 15 Sekunden. Neben CPU, Arbeitsspeicher und Dateisystem zeigt NodeSentinel verfügbare Daten aus folgenden Bereichen:</p>
   <ul>
@@ -51,13 +69,14 @@ docker compose restart dashboard`} />
       </tbody>
     </table>
   </div>
-  <p>Ausfälle werden nicht als Langzeithistorie gespeichert. Alarm und Wiederherstellung werden an die ausgewählten Kanäle gesendet.</p>
+  <p>Prüfergebnisse und Ereignisse werden für die konfigurierte Aufbewahrungsdauer gespeichert. Alarm und Wiederherstellung werden an die ausgewählten Kanäle gesendet.</p>
 
   <h2 id="daten-und-backups">Daten und Backups</h2>
   <p>Einstellungen, Anmeldeinformationen und SQLite-Datenbanken liegen im Dashboard-State-Verzeichnis. Schütze und sichere dieses Verzeichnis oder das entsprechende Docker-Volume. Betreibe genau einen Dashboard-Worker, damit Schreibvorgänge nicht konkurrieren.</p>
   <ul class="check-list">
     <li><strong>Ressourcenhistorie:</strong> 30 Tage</li>
-    <li><strong>Temperatur- und Ereignisdaten für Berichte:</strong> ungefähr 25 Stunden</li>
+    <li><strong>Temperaturverlauf:</strong> 30 Tage</li>
+    <li><strong>Ereignisse und Prüfergebnisse:</strong> standardmäßig 30 Tage, konfigurierbar von 1 bis 3650 Tagen</li>
     <li><strong>Offline-Zeiten:</strong> Nicht erfasste Agent-Messwerte werden beim Wiederverbinden nicht nachträglich erzeugt.</li>
   </ul>
 </DocsLayout>

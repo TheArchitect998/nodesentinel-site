@@ -55,4 +55,6 @@ chmod 600 agent.key`} />
     <strong>Vertrauensgrenzen</strong>
     <p>Der Docker-Socket, Schreibzugriff auf Hostpfade, NET_ADMIN sowie Fail2Ban- oder UFW-Helfer verändern die Sicherheitsgrenze deutlich. Nur vertrauenswürdige Images ausführen und jede Quelle einzeln bewerten.</p>
   </div>
+  <h2>OIDC und Nutzerrechte (v2.4.5)</h2>
+  <p>Nur vorab angelegte Nutzer mit verifizierter E-Mail können sich per OIDC anmelden. Administratoren verwalten Rollen und Serverzugriff; reguläre Nutzer sehen nur zugewiesene Server. Schütze den lokalen Administratorzugang als Notfallzugang und bewahre OIDC-Client-Secret sowie Backups vertraulich auf. Einrichtung und Einschränkungen stehen in der <a href="/docs/konfiguration/#oidc">OIDC-Anleitung</a>.</p>
 </DocsLayout>

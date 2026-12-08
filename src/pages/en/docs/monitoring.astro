@@ -4,7 +4,7 @@ import CodeBlock from '../../../components/CodeBlock.astro';
 ---
 
 <DocsLayout lang="en" title="Monitoring and history" description="Configure sensor alerts, reachability reports, host process monitoring, history, and backups in NodeSentinel.">
-  <p>This guide walks through the monitoring and recovery features in NodeSentinel v2.4.4. Dashboard settings are available under <strong>Notifications</strong>, <strong>Reachability</strong>, <strong>History</strong>, and <strong>Settings</strong>.</p>
+  <p>This guide covers monitoring and recovery features from NodeSentinel v2.4.4 and the changes prepared for v2.4.5. Dashboard settings are available under <strong>Notifications</strong>, <strong>Reachability</strong>, <strong>History</strong>, and <strong>Settings</strong>.</p>
 
   <h2>Per-sensor temperature alerts</h2>
   <ol>
@@ -22,6 +22,11 @@ import CodeBlock from '../../../components/CodeBlock.astro';
     <li>Under <strong>Notifications → Temperature and daily report</strong>, enable the daily report and choose a time in the dashboard process time zone. A separate report then summarizes active checks over the previous 24 hours.</li>
   </ol>
   <p>The reachability report shows sample coverage, successful checks, availability, average latency, and current or resolved outages. Unchecking the <strong>Enabled</strong> box pauses a check without deleting its configuration. Paused and removed checks are not run and are omitted from the report.</p>
+  <p>From v2.4.5, the separate reachability notification uses clearer status symbols and sections. The main daily report remains unchanged.</p>
+
+  <h2>Select history charts (v2.4.5)</h2>
+  <p>Open <strong>History → Choose history charts</strong> to show or hide individual displayed charts. The selection is stored per user in this browser independently of the editable layout. <strong>Show all</strong> resets the selection; it is not synchronized to other browsers or devices.</p>
+  <p>Host, time range, metrics, and sensors can still be filtered. The complete measurement table has been removed from the print view as well; chart printing and filtered CSV export remain available.</p>
 
   <h2>Host processes outside containers</h2>
   <p>Process monitoring is opt-in and configured on each agent host. Provide a comma-separated list of display names and exact Linux process names:</p>
