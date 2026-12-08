@@ -12,8 +12,8 @@ import CodeBlock from '../../components/CodeBlock.astro';
     <li>Aktualisiere zuerst einen repräsentativen Agenten oder teste in einer Staging-Instanz.</li>
   </ol>
 
-  <h2>Update auf v2.4.5 (in Vorbereitung)</h2>
-  <p>Verwende die folgenden Tags erst nach Veröffentlichung von v2.4.5 auf Docker Hub und des Git-Tags. Sichere vorab State, Konfiguration und lokale Änderungen an den Compose-Dateien. Verwende weiterhin denselben Compose-Projektnamen und das bestehende State-Volume.</p>
+  <h2>Update auf v2.4.5</h2>
+  <p>Sichere vorab State, Konfiguration und lokale Änderungen an den Compose-Dateien. Verwende weiterhin denselben Compose-Projektnamen und das bestehende State-Volume.</p>
   <p>Aktualisiere die Compose-Dateien auf den veröffentlichten Stand von v2.4.5, damit die OIDC-Umgebungsvariablen an das Dashboard durchgereicht werden. Setze die Image-Tags in der jeweiligen <code>.env</code> auf dem Dashboard- und Agent-Host:</p>
   <CodeBlock title=".env" language="env" code={`NODESENTINEL_DASHBOARD_IMAGE=thearchitect998/nodesentinel:2.4.5
 NODESENTINEL_AGENT_IMAGE=thearchitect998/nodesentinel-agent:2.4.5`} />
@@ -23,10 +23,20 @@ docker compose up -d dashboard
 # Auf jedem Agent-Host:
 docker compose -f compose.agent.yaml pull agent
 docker compose -f compose.agent.yaml up -d agent`} />
-  <p>Für native Installationen sichere den State, wechsle nach Veröffentlichung mit <code>git fetch --tags</code> und <code>git checkout v2.4.5</code> zum Tag, baue das Binary neu und starte die Dienste wie unten beschrieben. Prüfe danach lokale Anmeldung, Agenten und Verlauf. Falls OIDC genutzt wird, prüfe zusätzlich Anmeldung, Nutzerrollen und Serverzuweisungen anhand der <a href="/docs/konfiguration/#oidc">OIDC-Anleitung</a>.</p>
+  <p>Für native Installationen sichere den State und baue das Binary auf jedem betroffenen Host aus dem Release-Tag. Starte dort nur die jeweils installierten Dienste neu:</p>
+  <CodeBlock code={`cd /opt/nodesentinel
+git fetch --tags
+git checkout v2.4.5
+mkdir -p bin
+go build -o bin/nodesentinel ./cmd/nodesentinel
+# Auf dem Dashboard-Host:
+sudo systemctl restart nodesentinel.service
+# Auf jedem Agent-Host:
+sudo systemctl restart nodesentinel-agent.service`} />
+  <p>Prüfe danach lokale Anmeldung, Agenten und Verlauf. Falls OIDC genutzt wird, prüfe zusätzlich Anmeldung, Nutzerrollen und Serverzuweisungen anhand der <a href="/docs/konfiguration/#oidc">OIDC-Anleitung</a>.</p>
 
   <h2>Update auf v2.4.4 (ältere Version)</h2>
-  <p>Aktualisiere Dashboard und Agent auf denselben Release-Tag. Die Docker-Images sind <code>thearchitect998/nodesentinel:2.4.4</code> und <code>thearchitect998/nodesentinel-agent:2.4.4</code>. Verwende die Tags erst, sobald v2.4.4 auf Docker Hub veröffentlicht wurde.</p>
+  <p>Aktualisiere Dashboard und Agent auf denselben Release-Tag. Die Docker-Images sind <code>thearchitect998/nodesentinel:2.4.4</code> und <code>thearchitect998/nodesentinel-agent:2.4.4</code>.</p>
   <ol>
     <li>Erstelle vor dem Update unter <strong>Einstellungen → Backups</strong> ein Backup und behalte das bestehende State-Volume sowie den Compose-Projektnamen.</li>
     <li>Setze die Image-Tags in der <code>.env</code>-Datei neben den Compose-Dateien:</li>

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 
 const releases = [
+  { version: 'v2.4.5', date: '2026-12-08', title: 'OIDC, user management, and history', summary: 'Optional OIDC sign-in for pre-provisioned users, administrator roles, and server assignments. History charts can be selected per user in the browser; the measurement table has been removed while chart printing and CSV export remain. The separate reachability notification was redesigned; pull-request CI checks Go, browser tests, and multi-architecture image builds without publishing.', url: 'https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.5' },
   { version: 'v2.4.4', date: '2026-12-02', title: 'Monitoring, history, and recovery', summary: 'Added per-sensor alert and recovery rules, daily reachability reports, pausable checks, host process monitoring, and validated backup restoration. Expanded history coverage, migration tests, and browser regression coverage.', url: 'https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.4' },
   { version: 'v2.4.3', date: '2026-11-25', title: 'New NodeSentinel branding', summary: 'The dashboard and login screen now use the new logo. Browser favicons and icons for desktop and iPhone shortcuts were also added.', url: 'https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.3' },
   { version: 'v2.4.2', date: '2026-11-21', title: 'Correct Docker event timestamps', summary: 'Docker timestamps with nanoseconds are handled without precision loss, restoring reliable start and stop notifications.', url: 'https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.2' },
@@ -31,13 +32,6 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-US', { year: 'n
 
   <section class="section changelog-section">
     <div class="shell changelog-list">
-      <article class="changelog-entry">
-        <div class="changelog-version"><span>v2.4.5</span><b>In preparation</b></div>
-        <div>
-          <h2>OIDC, user management, and history</h2>
-          <p>Optional OIDC sign-in for pre-provisioned users, administrator roles, and server assignments. History charts can be selected per user in the browser; the measurement table has been removed while chart printing and CSV export remain. The separate reachability notification was redesigned; CI checks Go, browser tests, and multi-architecture image builds without publishing.</p>
-        </div>
-      </article>
       {releases.map((release, index) => (
         <article class="changelog-entry">
           <div class="changelog-version">
