@@ -41,6 +41,7 @@ docker compose ps`} /></li>
 
   <h2>Bind-Adresse und Zeitzone</h2>
   <p>Standardmäßig lauscht der Container auf <code>127.0.0.1:8888</code>. Lege in der Compose-Umgebung optional <code>NODESENTINEL_BIND_ADDRESS</code>, <code>NODESENTINEL_PORT</code> und <code>NODESENTINEL_TIMEZONE</code> fest. Erstelle den Container nach Änderungen neu.</p>
+  <p>Für optionale OIDC-Anmeldung ab v2.4.5 setze die vier Variablen in einer geschützten <code>.env</code> und erstelle den Dashboard-Container neu. Siehe <a href="/docs/konfiguration/#oidc">OIDC und Nutzerverwaltung</a>.</p>
   <CodeBlock title=".env" language="env" code={`NODESENTINEL_PORT=8888
 NODESENTINEL_TIMEZONE=Europe/Berlin
 # Nur zusammen mit Firewall / Reverse Proxy:

@@ -24,6 +24,24 @@ import CodeBlock from '../../../components/CodeBlock.astro';
 # or with Compose:
 docker compose restart dashboard`} />
 
+  <h2 id="oidc">OIDC sign-in and user management (v2.4.5)</h2>
+  <p>OIDC is optional. The existing local password remains available as an emergency administrator login. Local sign-in works as before when OIDC is not configured.</p>
+  <ol>
+    <li>Register NodeSentinel with the identity provider as an OIDC client for the authorization-code flow with PKCE S256 and the <code>openid</code>, <code>email</code>, and <code>profile</code> scopes. Register the exact callback URL <code>https://monitor.example.com/api/auth/oidc/callback</code>. The provider must include a verified email address (<code>email_verified</code>) in the ID token.</li>
+    <li>Set all four dashboard environment variables below. Issuer and callback must use HTTPS; HTTP is allowed only for <code>localhost</code>, <code>127.0.0.1</code>, or <code>::1</code>. Replace the placeholders with your own values.</li>
+  </ol>
+  <CodeBlock lang="en" title=".env" language="env" code={`NODESENTINEL_OIDC_ISSUER_URL=https://identity.example.com
+NODESENTINEL_OIDC_CLIENT_ID=nodesentinel
+NODESENTINEL_OIDC_CLIENT_SECRET=replace-with-client-secret
+NODESENTINEL_OIDC_REDIRECT_URL=https://monitor.example.com/api/auth/oidc/callback`} />
+  <p>Incomplete OIDC configuration prevents the dashboard from starting. With the supplied Compose stack, put these values in a protected <code>.env</code> beside <code>compose.yaml</code>; protect it with <code>chmod 600 .env</code> and never commit it. After changes, recreate the container with <code>docker compose up -d dashboard</code>; restarting alone does not apply changed Compose environment variables. For native installations, configure the variables in the protected systemd service environment and restart the service.</p>
+  <ol start="3">
+    <li>Sign in locally as an administrator and pre-provision the verified email address under <strong>User management</strong>. Select the role, enabled state, and assigned servers for regular users.</li>
+    <li>The user signs in with <strong>Sign in with OIDC</strong>. The account is bound to the provider identity on its first successful sign-in.</li>
+  </ol>
+  <p>Administrators have access to all configured servers and settings. Regular users can view only their assigned servers, history, and events; they cannot add servers or change global settings. Assignment and role changes and account deactivation take effect on the next API request. Administrators continue to manage agents in the dashboard configuration.</p>
+  <div class="callout warning"><strong>Protect identity and access</strong><p>Protect the client secret, local administrator login, and state directory. OIDC users and their identity bindings are stored in settings; backups contain sensitive data. Sessions are held in memory and end when the dashboard restarts. See <a href="/en/docs/reverse-proxy/">HTTPS &amp; proxy</a> for HTTPS and trusted proxy guidance.</p></div>
+
   <h2>System metrics and history</h2>
   <p>Resources are stored once per minute and retained for 30 days. The browser refreshes the view every 15 seconds. Alongside CPU, memory and filesystems, NodeSentinel shows available data from these areas:</p>
   <ul><li>Temperatures, swap and drive I/O</li><li>Traffic rates for each network interface</li><li>NVIDIA GPU data through <code>nvidia-smi</code></li><li>ZFS pools through <code>zpool</code></li><li>Battery state and S.M.A.R.T. health when available</li></ul>
@@ -38,9 +56,9 @@ docker compose restart dashboard`} />
     <thead><tr><th>Type</th><th>Target</th><th>Success criterion</th></tr></thead>
     <tbody><tr><td>HTTP</td><td>URL</td><td>Status below 400; certificates are verified</td></tr><tr><td>TCP</td><td>Host and port</td><td>A TCP connection is established</td></tr><tr><td>Ping</td><td>Host or IP</td><td>ICMP reply</td></tr><tr><td>DNS</td><td>Hostname</td><td>Name can be resolved</td></tr></tbody>
   </table></div>
-  <p>Outages are not stored as long-term history. Alerts and recoveries are sent to the selected channels.</p>
+  <p>Check results and events are stored for the configured retention period. Alerts and recoveries are sent to the selected channels.</p>
 
   <h2 id="data-and-backups">Data and backups</h2>
   <p>Settings, login credentials and SQLite databases are stored in the dashboard state directory. Protect and back up that directory or the corresponding Docker volume. Run exactly one dashboard worker so writes do not compete.</p>
-  <ul class="check-list"><li><strong>Resource history:</strong> 30 days</li><li><strong>Temperature and event data for reports:</strong> approximately 25 hours</li><li><strong>Offline periods:</strong> Missing agent measurements are not recreated after reconnection.</li></ul>
+  <ul class="check-list"><li><strong>Resource and temperature history:</strong> 30 days</li><li><strong>Events and check results:</strong> 30 days by default, configurable from 1 to 3650 days</li><li><strong>Offline periods:</strong> Missing agent measurements are not recreated after reconnection.</li></ul>
 </DocsLayout>

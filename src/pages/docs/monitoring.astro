@@ -4,7 +4,7 @@ import CodeBlock from '../../components/CodeBlock.astro';
 ---
 
 <DocsLayout title="Monitoring und Verlauf" description="Sensoralarme, Erreichbarkeitsberichte, Host-Prozessmonitoring, Verlaufsdaten und Backups in NodeSentinel einrichten.">
-  <p>Diese Anleitung führt durch die Monitoring- und Wiederherstellungsfunktionen von NodeSentinel v2.4.4. Die Dashboard-Einstellungen findest du in den Bereichen <strong>Benachrichtigungen</strong>, <strong>Erreichbarkeit</strong>, <strong>Verlauf</strong> und <strong>Einstellungen</strong>.</p>
+  <p>Diese Anleitung führt durch die Monitoring- und Wiederherstellungsfunktionen von NodeSentinel ab v2.4.4 einschließlich der Änderungen in v2.4.5. Die Dashboard-Einstellungen findest du in den Bereichen <strong>Benachrichtigungen</strong>, <strong>Erreichbarkeit</strong>, <strong>Verlauf</strong> und <strong>Einstellungen</strong>.</p>
 
   <h2>Sensorbezogene Temperaturalarme</h2>
   <ol>
@@ -22,6 +22,11 @@ import CodeBlock from '../../components/CodeBlock.astro';
     <li>Unter <strong>Benachrichtigungen → Temperatur und Tagesbericht</strong> aktiviere den Tagesbericht und wähle eine Uhrzeit in der Zeitzone des Dashboard-Prozesses. Ein separater Bericht fasst dann die letzten 24 Stunden aktiver Prüfungen zusammen.</li>
   </ol>
   <p>Der Erreichbarkeitsbericht zeigt Messabdeckung, erfolgreiche Prüfungen, Verfügbarkeit, mittlere Antwortzeit und aktuelle oder behobene Ausfälle. Ein Häkchen in der Spalte <strong>Aktiv</strong> pausiert eine Prüfung, ohne ihre Konfiguration zu löschen. Pausierte und entfernte Prüfungen werden nicht geprüft und erscheinen nicht im Bericht.</p>
+  <p>Ab v2.4.5 ist die separate Erreichbarkeitsmeldung mit Statussymbolen und Abschnitten übersichtlicher gestaltet. Der Haupt-Tagesbericht bleibt unverändert.</p>
+
+  <h2>Verlaufskacheln auswählen (v2.4.5)</h2>
+  <p>Öffne <strong>Verlauf → Verlaufskacheln auswählen</strong>, um einzelne angezeigte Diagramme ein- oder auszublenden. Die Auswahl wird pro Nutzer in diesem Browser gespeichert und ist unabhängig vom bearbeitbaren Layout. <strong>Alle einblenden</strong> setzt die Auswahl zurück; auf anderen Browsern oder Geräten wird sie nicht synchronisiert.</p>
+  <p>Host, Zeitraum, Metriken und Sensoren lassen sich weiterhin filtern. Die vollständige Messwerttabelle entfällt auch beim Druck; Diagrammdruck und gefilterter CSV-Export bleiben verfügbar.</p>
 
   <h2>Host-Prozesse außerhalb von Containern</h2>
   <p>Prozessmonitoring wird auf dem Agenten-Host opt-in konfiguriert. Trage eine durch Kommas getrennte Liste aus Anzeigename und exakten Linux-Prozessnamen ein:</p>

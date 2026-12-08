@@ -36,4 +36,6 @@ import CodeBlock from '../../../components/CodeBlock.astro';
 chmod 600 agent.key`} />
   <p>Distribute only <code>agent.crt</code> to the dashboard. Certificate verification cannot be disabled.</p>
   <div class="callout warning"><strong>Trust boundaries</strong><p>The Docker socket, write access to host paths, NET_ADMIN, and Fail2Ban or UFW helpers significantly change the security boundary. Run only trusted images and evaluate each source individually.</p></div>
+  <h2>OIDC and user permissions (v2.4.5)</h2>
+  <p>Only pre-provisioned users with verified email addresses can sign in with OIDC. Administrators manage roles and server access; regular users see only assigned servers. Protect the local administrator login as an emergency login and keep the OIDC client secret and backups confidential. See the <a href="/en/docs/configuration/#oidc">OIDC guide</a> for setup and limitations.</p>
 </DocsLayout>
