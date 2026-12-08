@@ -26,6 +26,7 @@ docker compose restart dashboard`} />
 
   <h2 id="oidc">OIDC-Anmeldung und Nutzerverwaltung (v2.4.5)</h2>
   <p>OIDC ist optional. Das bestehende lokale Passwort bleibt als Notfall-Administratorzugang bestehen. Ohne OIDC-Konfiguration funktioniert die lokale Anmeldung weiterhin unverändert.</p>
+  <p>Ab v2.4.6 werden RSA-Schlüssel über 4096 Bit beim Einlesen von JWKs standardmäßig nicht akzeptiert. Prüfe bei Anmeldeproblemen die Schlüssel deines Identitätsdienstes.</p>
   <ol>
     <li>Registriere NodeSentinel beim Identitätsdienst als OIDC-Client für den Authorization-Code-Flow mit PKCE S256 und die Scopes <code>openid</code>, <code>email</code> und <code>profile</code>. Hinterlege die genaue Callback-URL <code>https://monitor.example.com/api/auth/oidc/callback</code>. Der Anbieter muss eine verifizierte E-Mail-Adresse (<code>email_verified</code>) im ID-Token liefern.</li>
     <li>Setze auf dem Dashboard alle vier folgenden Umgebungsvariablen. Issuer und Callback müssen HTTPS verwenden; HTTP ist nur für <code>localhost</code>, <code>127.0.0.1</code> oder <code>::1</code> erlaubt. Ersetze die Platzhalter durch deine Werte.</li>

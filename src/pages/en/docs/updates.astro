@@ -7,11 +7,12 @@ import CodeBlock from '../../../components/CodeBlock.astro';
   <h2>Before every update</h2>
   <ol><li>Review the release notes on GitHub.</li><li>Back up the dashboard state directory, including <code>settings.json</code> and both SQLite databases.</li><li>For Docker, check the project name and the <code>dashboard-state</code> volume in use.</li><li>Update one representative agent first or test in a staging instance.</li></ol>
 
-  <h2>Update to v2.4.5</h2>
+  <h2>Update to v2.4.6</h2>
   <p>First back up state, configuration, and local changes to Compose files. Keep the existing Compose project name and state volume.</p>
-  <p>Update the Compose files to the published v2.4.5 version so OIDC environment variables are passed to the dashboard. Set the image tags in the respective <code>.env</code> on the dashboard and agent hosts:</p>
-  <CodeBlock lang="en" title=".env" language="env" code={`NODESENTINEL_DASHBOARD_IMAGE=thearchitect998/nodesentinel:2.4.5
-NODESENTINEL_AGENT_IMAGE=thearchitect998/nodesentinel-agent:2.4.5`} />
+  <p>v2.4.6 updates the OIDC dependency to address reported vulnerabilities. The fix takes effect only after the dashboard is updated. RSA keys larger than 4096 bits are no longer accepted by default when parsing JWKs; check your OIDC provider's keys before updating.</p>
+  <p>Update the Compose files to the published v2.4.6 version so OIDC environment variables are passed to the dashboard. Set the image tags in the respective <code>.env</code> on the dashboard and agent hosts:</p>
+  <CodeBlock lang="en" title=".env" language="env" code={`NODESENTINEL_DASHBOARD_IMAGE=thearchitect998/nodesentinel:2.4.6
+NODESENTINEL_AGENT_IMAGE=thearchitect998/nodesentinel-agent:2.4.6`} />
   <CodeBlock lang="en" code={`docker compose pull dashboard
 docker compose up -d dashboard
 
@@ -21,7 +22,7 @@ docker compose -f compose.agent.yaml up -d agent`} />
   <p>For native installations, back up state and build the binary from the release tag on each affected host. Restart only the services installed on that host:</p>
   <CodeBlock lang="en" code={`cd /opt/nodesentinel
 git fetch --tags
-git checkout v2.4.5
+git checkout v2.4.6
 mkdir -p bin
 go build -o bin/nodesentinel ./cmd/nodesentinel
 # On the dashboard host:

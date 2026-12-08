@@ -26,6 +26,7 @@ docker compose restart dashboard`} />
 
   <h2 id="oidc">OIDC sign-in and user management (v2.4.5)</h2>
   <p>OIDC is optional. The existing local password remains available as an emergency administrator login. Local sign-in works as before when OIDC is not configured.</p>
+  <p>From v2.4.6, RSA keys larger than 4096 bits are not accepted by default when parsing JWKs. If sign-in fails, check your identity provider's keys.</p>
   <ol>
     <li>Register NodeSentinel with the identity provider as an OIDC client for the authorization-code flow with PKCE S256 and the <code>openid</code>, <code>email</code>, and <code>profile</code> scopes. Register the exact callback URL <code>https://monitor.example.com/api/auth/oidc/callback</code>. The provider must include a verified email address (<code>email_verified</code>) in the ID token.</li>
     <li>Set all four dashboard environment variables below. Issuer and callback must use HTTPS; HTTP is allowed only for <code>localhost</code>, <code>127.0.0.1</code>, or <code>::1</code>. Replace the placeholders with your own values.</li>
