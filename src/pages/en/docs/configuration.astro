@@ -36,12 +36,24 @@ NODESENTINEL_OIDC_CLIENT_ID=nodesentinel
 NODESENTINEL_OIDC_CLIENT_SECRET=replace-with-client-secret
 NODESENTINEL_OIDC_REDIRECT_URL=https://monitor.example.com/api/auth/oidc/callback`} />
   <p>Incomplete OIDC configuration prevents the dashboard from starting. With the supplied Compose stack, put these values in a protected <code>.env</code> beside <code>compose.yaml</code>; protect it with <code>chmod 600 .env</code> and never commit it. After changes, recreate the container with <code>docker compose up -d dashboard</code>; restarting alone does not apply changed Compose environment variables. For native installations, configure the variables in the protected systemd service environment and restart the service.</p>
+  <p>For Pocket ID, the issuer is its HTTPS base URL, not the discovery URL. Register a confidential client with a client secret, allow the desired users or groups, and use the exact dashboard callback URL shown above. The dashboard container must also be able to reach the issuer. In Dockhand, place the values in the stack's <code>.env</code>; the Compose file must also pass them to the container under <code>dashboard → environment</code>. Do not mix list and mapping syntax in one <code>environment</code> block.</p>
   <ol start="3">
     <li>Sign in locally as an administrator and pre-provision the verified email address under <strong>User management</strong>. Select the role, enabled state, and assigned servers for regular users.</li>
     <li>The user signs in with <strong>Sign in with OIDC</strong>. The account is bound to the provider identity on its first successful sign-in.</li>
   </ol>
   <p>Administrators have access to all configured servers and settings. Regular users can view only their assigned servers, history, and events; they cannot add servers or change global settings. Assignment and role changes and account deactivation take effect on the next API request. Administrators continue to manage agents in the dashboard configuration.</p>
   <div class="callout warning"><strong>Protect identity and access</strong><p>Protect the client secret, local administrator login, and state directory. OIDC users and their identity bindings are stored in settings; backups contain sensitive data. Sessions are held in memory and end when the dashboard restarts. See <a href="/en/docs/reverse-proxy/">HTTPS &amp; proxy</a> for HTTPS and trusted proxy guidance.</p></div>
+
+  <h2 id="local-users">Local users and main administrator (since v2.4.7)</h2>
+  <p>From v2.4.7, the existing local administrator signs in with username <code>admin</code> and the existing dashboard password. OIDC remains optional and existing OIDC accounts are retained.</p>
+  <ol>
+    <li>Sign in as an administrator and create a local account under <strong>User management → Local users</strong>, choosing its username, display name, role, server assignments and initial password.</li>
+    <li>Transfer the initial password privately. On first sign-in, the user must choose a new password and sign in again before accessing the dashboard.</li>
+    <li>Role, status and server assignment changes take effect on the next API request. Resetting a local user's password revokes their existing sessions and requires another password change.</li>
+  </ol>
+  <p>Usernames are case-insensitive, 3 to 64 ASCII letters, digits, dots, underscores or hyphens, and must start with a letter or digit. <code>admin</code> is reserved. Passwords must contain 12 to 1024 characters.</p>
+  <h3>OIDC for the main administrator</h3>
+  <p>Once OIDC is configured, the main administrator can enter a verified email address under <strong>Settings → OIDC for the main administrator</strong> and confirm it with the local administrator password. The first successful OIDC login binds that identity; the local password remains available for emergency access. An email already assigned to an OIDC user cannot be linked automatically. Regular users are not automatically promoted to administrators.</p>
 
   <h2>System metrics and history</h2>
   <p>Resources are stored once per minute and retained for 30 days. The browser refreshes the view every 15 seconds. Alongside CPU, memory and filesystems, NodeSentinel shows available data from these areas:</p>

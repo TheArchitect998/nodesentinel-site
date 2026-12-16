@@ -66,6 +66,7 @@ sudo systemctl enable --now nodesentinel-agent.service
 sudo journalctl -u nodesentinel-agent.service -f`} />
 
   <h2>Optionale Systemquellen</h2>
+  <p>Für die optionale Fail2Ban-Logdatei ab v2.4.7 setze <code>NODESENTINEL_FAIL2BAN_LOG_PATH</code> in der geschützten Agent-Dienstumgebung und gewähre dem Dienstbenutzer gezielten Lesezugriff. Die Zeitzone muss zum Log passen. Der Kontroll-Socket wird für diese Ereignisquelle nicht benötigt. Siehe <a href="/docs/benachrichtigungen/#fail2ban">Fail2Ban-Benachrichtigungen</a>.</p>
   <p>Docker, Journal, UFW, Fail2Ban und SMART bleiben opt-in. Nutze den bereitgestellten <code>sudoers</code>-Baustein nur nach Prüfung und passe Benutzer sowie tatsächliche Programmpfade an:</p>
   <CodeBlock code={`sudo install -m 0440 systemd/nodesentinel.sudoers \\
   /etc/sudoers.d/nodesentinel

@@ -80,9 +80,24 @@ docker compose -f compose.agent.yaml ps`} />
         <tr><td>Host-Dateisystem</td><td><code>NODESENTINEL_ENABLE_HOST_ROOT=1</code> und Read-only-Mount</td><td>Kann sensible Dateien offenlegen</td></tr>
         <tr><td>SSH-Ereignisse</td><td>Journal-Mount und Enable-Flag</td><td>Gibt potenziell sensible Logs frei</td></tr>
         <tr><td>UFW</td><td>Hostnetz, NET_ADMIN und UFW-Mount</td><td>NET_ADMIN ist eine privilegierte Fähigkeit</td></tr>
-        <tr><td>Fail2Ban</td><td>Socket-Mount und Enable-Flag</td><td>Socket erlaubt administrative Befehle</td></tr>
+        <tr><td>Fail2Ban-Status</td><td>Socket-Mount und Enable-Flag</td><td>Socket erlaubt administrative Befehle</td></tr>
         <tr><td>S.M.A.R.T.</td><td>Enable-Flag, SYS_RAWIO und Gerätezugriff</td><td>Weckt Festplatten im Standby nicht auf</td></tr>
       </tbody>
     </table>
   </div>
+  <h2 id="fail2ban-log">Fail2Ban-Logdatei im Agent-Container (ab v2.4.7)</h2>
+  <p>Ergänze im bestehenden Agent-Service beispielsweise diese Einträge. <code>TZ</code> muss zur Zeitzone der Fail2Ban-Zeitstempel passen; prüfe, ob die tatsächliche Logdatei und ihre unkomprimierte Rotation für den Agenten lesbar sind.</p>
+  <CodeBlock title="compose.agent.yaml (Auszug)" language="yaml" code={`services:
+  agent:
+    environment:
+      NODESENTINEL_FAIL2BAN_LOG_PATH: /host/log/fail2ban.log
+      TZ: Europe/Berlin
+    volumes:
+      - type: bind
+        source: /var/log
+        target: /host/log
+        read_only: true
+        bind:
+          create_host_path: false`} />
+  <p>Füge die Einträge in die vorhandenen Abschnitte ein und erstelle den Container neu, statt nur neu zu starten. Der Verzeichnismount hält die Rotation sichtbar, kann aber weitere sensible Logs offenlegen; beschränke den Zugriff soweit möglich. Die Dateiquelle benötigt keinen Fail2Ban-Socket. Grenzen und Tests stehen unter <a href="/docs/benachrichtigungen/#fail2ban">Fail2Ban-Benachrichtigungen</a>.</p>
 </DocsLayout>

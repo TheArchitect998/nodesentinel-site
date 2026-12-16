@@ -54,4 +54,8 @@ docker compose -f compose.agent.yaml up -d`} />
     <li>A test alert reaches the desired channel.</li>
     <li>Dashboard and agent configuration files cannot be read by other users.</li>
   </ul>
+
+  <h2>Install the dashboard as a web app</h2>
+  <p>Open the dashboard on your Linux desktop in a supported Chromium-based browser. Choose <strong>Install</strong> or <strong>Install app</strong> in the address bar or browser menu and confirm. The browser creates a shortcut with the NodeSentinel icon; the dashboard then opens in its own window. Application-menu integration depends on the browser and desktop environment.</p>
+  <p>Installation requires HTTPS; <code>localhost</code> is an exception for local testing. Firefox does not currently support installing desktop web apps natively. The web app still requires a connection to the dashboard and does not work offline. It is not a native application.</p>
 </DocsLayout>

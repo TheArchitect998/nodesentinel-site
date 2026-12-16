@@ -31,12 +31,15 @@ const releases = [
 
   <section class="section changelog-section">
     <div class="shell changelog-list">
-      {releases.map((release, index) => (
+      <article class="changelog-entry">
+        <div class="changelog-version"><span>v2.4.7</span><b>Aktuell</b></div>
+        <div><h2>Lokale Anmeldung und Fail2Ban</h2><p>Lokale Nutzer mit verpflichtendem Passwortwechsel, optionale OIDC-Anmeldung für den Hauptadministrator, eine Fail2Ban-Logdateiquelle, eine installierbare Web-App sowie Versionsanzeige und Update-Hinweise.</p><a class="text-link" href="https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.7" target="_blank" rel="noreferrer">Vollständige Release Notes <Icon name="external" size={15} /></a></div>
+      </article>
+      {releases.map((release) => (
         <article class="changelog-entry">
           <div class="changelog-version">
             <span>{release.version}</span>
             <time datetime={release.date.split('.').reverse().join('-')}>{release.date}</time>
-            {index === 0 && <b>Aktuell</b>}
           </div>
           <div>
             <h2>{release.title}</h2>

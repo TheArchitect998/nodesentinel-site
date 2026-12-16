@@ -37,7 +37,8 @@ import CodeBlock from '../../components/CodeBlock.astro';
         <tr><td>Docker-Socket</td><td>Containerstatus, Metriken und Ereignisse</td><td>Aus, Root-äquivalent</td></tr>
         <tr><td>Journal</td><td>SSH- und Fail2Ban-Ereignisse</td><td>Aus</td></tr>
         <tr><td>NET_ADMIN und UFW</td><td>Firewallstatus</td><td>Aus</td></tr>
-        <tr><td>Fail2Ban-Socket</td><td>Fail2Ban-Status und Ereignisse</td><td>Aus</td></tr>
+        <tr><td>Fail2Ban-Socket</td><td>Fail2Ban-Status</td><td>Aus; administrative Befehle möglich</td></tr>
+        <tr><td>Fail2Ban-Logdatei (ab v2.4.7)</td><td>Ban-/Unban-Ereignisse</td><td>Aus; Lesezugriff auf Logs</td></tr>
       </tbody>
     </table>
   </div>
@@ -57,4 +58,7 @@ chmod 600 agent.key`} />
   </div>
   <h2>OIDC und Nutzerrechte (v2.4.5)</h2>
   <p>Nur vorab angelegte Nutzer mit verifizierter E-Mail können sich per OIDC anmelden. Administratoren verwalten Rollen und Serverzugriff; reguläre Nutzer sehen nur zugewiesene Server. Schütze den lokalen Administratorzugang als Notfallzugang und bewahre OIDC-Client-Secret sowie Backups vertraulich auf. Einrichtung und Einschränkungen stehen in der <a href="/docs/konfiguration/#oidc">OIDC-Anleitung</a>.</p>
+  <h2>Lokale Nutzer und Administrator-OIDC (ab v2.4.7)</h2>
+  <p>Erstpasswörter vertraulich übermitteln; sie müssen bei der ersten Anmeldung ersetzt werden. Passwort-Resets widerrufen die Sitzungen des betroffenen lokalen Kontos. Nur der Hauptadministrator kann seine OIDC-E-Mail mit dem lokalen Administratorpasswort verknüpfen; bereits zugewiesene OIDC-Adressen werden nicht automatisch übernommen. Bewahre das lokale Administratorpasswort als Notfallzugang auf.</p>
+  <p>Die optionale Fail2Ban-Dateiquelle benötigt keinen Kontroll-Socket. Ein Container-Mount kann aber weitere sensible Logs und IP-Adressen offenlegen. Zugriffe möglichst einschränken und die <a href="/docs/benachrichtigungen/#fail2ban">Grenzen der Logerfassung</a> beachten.</p>
 </DocsLayout>

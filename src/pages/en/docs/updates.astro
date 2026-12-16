@@ -7,6 +7,27 @@ import CodeBlock from '../../../components/CodeBlock.astro';
   <h2>Before every update</h2>
   <ol><li>Review the release notes on GitHub.</li><li>Back up the dashboard state directory, including <code>settings.json</code> and both SQLite databases.</li><li>For Docker, check the project name and the <code>dashboard-state</code> volume in use.</li><li>Update one representative agent first or test in a staging instance.</li></ol>
 
+  <h2>Update to v2.4.7</h2>
+  <p>Back up state, configuration and Compose customisations. Update the dashboard and agents while keeping the existing Compose project name and state volume:</p>
+  <CodeBlock lang="en" title=".env" language="env" code={`NODESENTINEL_DASHBOARD_IMAGE=thearchitect998/nodesentinel:2.4.7
+NODESENTINEL_AGENT_IMAGE=thearchitect998/nodesentinel-agent:2.4.7`} />
+  <CodeBlock lang="en" code={`docker compose pull dashboard
+docker compose up -d dashboard
+# On each agent host:
+docker compose -f compose.agent.yaml pull agent
+docker compose -f compose.agent.yaml up -d agent`} />
+  <p>For native installations, build the binary from the release tag on each affected host. Embed the version explicitly and restart only the services installed on that host:</p>
+  <CodeBlock lang="en" code={`cd /opt/nodesentinel
+git fetch --tags
+git checkout v2.4.7
+mkdir -p bin
+go build -ldflags "-X main.buildVersion=v2.4.7" -o bin/nodesentinel ./cmd/nodesentinel
+# On the dashboard host:
+sudo systemctl restart nodesentinel.service
+# On each agent host:
+sudo systemctl restart nodesentinel-agent.service`} />
+  <p>After the update, test local sign-in as <code>admin</code>, and OIDC and server permissions if used. Existing installations show bundled release notes once per account. If using the new Fail2Ban file source, test both event types before removing an old action: <a href="/en/docs/notifications/#fail2ban">setup and limitations</a>.</p>
+
   <h2>Update to v2.4.6</h2>
   <p>First back up state, configuration, and local changes to Compose files. Keep the existing Compose project name and state volume.</p>
   <p>v2.4.6 updates the OIDC dependency to address reported vulnerabilities. The fix takes effect only after the dashboard is updated. RSA keys larger than 4096 bits are no longer accepted by default when parsing JWKs; check your OIDC provider's keys before updating.</p>

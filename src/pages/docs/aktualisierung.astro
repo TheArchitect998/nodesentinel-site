@@ -12,6 +12,27 @@ import CodeBlock from '../../components/CodeBlock.astro';
     <li>Aktualisiere zuerst einen repräsentativen Agenten oder teste in einer Staging-Instanz.</li>
   </ol>
 
+  <h2>Update auf v2.4.7</h2>
+  <p>Sichere State, Konfiguration und Compose-Anpassungen. Aktualisiere Dashboard und Agenten und behalte dabei denselben Compose-Projektnamen sowie das State-Volume:</p>
+  <CodeBlock title=".env" language="env" code={`NODESENTINEL_DASHBOARD_IMAGE=thearchitect998/nodesentinel:2.4.7
+NODESENTINEL_AGENT_IMAGE=thearchitect998/nodesentinel-agent:2.4.7`} />
+  <CodeBlock code={`docker compose pull dashboard
+docker compose up -d dashboard
+# Auf jedem Agent-Host:
+docker compose -f compose.agent.yaml pull agent
+docker compose -f compose.agent.yaml up -d agent`} />
+  <p>Für native Installationen baue das Binary auf jedem betroffenen Host aus dem Release-Tag. Bette die Version ausdrücklich ein und starte nur die jeweils installierten Dienste neu:</p>
+  <CodeBlock code={`cd /opt/nodesentinel
+git fetch --tags
+git checkout v2.4.7
+mkdir -p bin
+go build -ldflags "-X main.buildVersion=v2.4.7" -o bin/nodesentinel ./cmd/nodesentinel
+# Auf dem Dashboard-Host:
+sudo systemctl restart nodesentinel.service
+# Auf jedem Agent-Host:
+sudo systemctl restart nodesentinel-agent.service`} />
+  <p>Nach dem Update lokale Anmeldung als <code>admin</code>, gegebenenfalls OIDC und Serverrechte prüfen. Die Neuerungen werden bestehenden Installationen einmal pro Konto angezeigt. Bei Nutzung der neuen Fail2Ban-Dateiquelle beide Ereignisarten testen, bevor eine alte Aktion entfernt wird: <a href="/docs/benachrichtigungen/#fail2ban">Einrichtung und Grenzen</a>.</p>
+
   <h2>Update auf v2.4.6</h2>
   <p>Sichere vorab State, Konfiguration und lokale Änderungen an den Compose-Dateien. Verwende weiterhin denselben Compose-Projektnamen und das bestehende State-Volume.</p>
   <p>v2.4.6 aktualisiert die OIDC-Abhängigkeit und behebt gemeldete Sicherheitslücken. Die Korrektur wird erst nach dem Dashboard-Update wirksam. Beim Einlesen von JWKs werden RSA-Schlüssel über 4096 Bit standardmäßig nicht mehr akzeptiert; prüfe vor dem Update die Schlüssel deines OIDC-Anbieters.</p>

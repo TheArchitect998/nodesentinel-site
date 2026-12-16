@@ -67,8 +67,23 @@ docker compose -f compose.agent.yaml ps`} />
       <tr><td>Host filesystem</td><td><code>NODESENTINEL_ENABLE_HOST_ROOT=1</code> and read-only mount</td><td>May expose sensitive files</td></tr>
       <tr><td>SSH events</td><td>Journal mount and enable flag</td><td>May expose sensitive logs</td></tr>
       <tr><td>UFW</td><td>Host network, NET_ADMIN and UFW mount</td><td>NET_ADMIN is a privileged capability</td></tr>
-      <tr><td>Fail2Ban</td><td>Socket mount and enable flag</td><td>Socket allows administrative commands</td></tr>
+      <tr><td>Fail2Ban status</td><td>Socket mount and enable flag</td><td>Socket allows administrative commands</td></tr>
       <tr><td>S.M.A.R.T.</td><td>Enable flag, SYS_RAWIO and device access</td><td>Does not wake disks in standby</td></tr>
     </tbody>
   </table></div>
+  <h2 id="fail2ban-log">Fail2Ban log file in the agent container (since v2.4.7)</h2>
+  <p>Add entries like these to the existing agent service. <code>TZ</code> must match the timezone of the Fail2Ban timestamps; verify that the actual log and its uncompressed rotation are readable by the agent.</p>
+  <CodeBlock lang="en" title="compose.agent.yaml (excerpt)" language="yaml" code={`services:
+  agent:
+    environment:
+      NODESENTINEL_FAIL2BAN_LOG_PATH: /host/log/fail2ban.log
+      TZ: Europe/Berlin
+    volumes:
+      - type: bind
+        source: /var/log
+        target: /host/log
+        read_only: true
+        bind:
+          create_host_path: false`} />
+  <p>Add the entries to the existing sections and recreate the container rather than merely restarting it. Mounting the directory keeps rotation visible but may expose other sensitive logs; restrict access as far as practical. The file source does not require the Fail2Ban socket. See <a href="/en/docs/notifications/#fail2ban">Fail2Ban notifications</a> for limitations and testing.</p>
 </DocsLayout>

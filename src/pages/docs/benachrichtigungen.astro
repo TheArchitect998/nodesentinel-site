@@ -47,9 +47,15 @@ import CodeBlock from '../../components/CodeBlock.astro';
 
   <h2>Ereignisdaten</h2>
   <ul>
-    <li><strong>SSH und Fail2Ban:</strong> benötigen lesbare Journaldateien.</li>
+    <li><strong>SSH und Fail2Ban:</strong> benötigen lesbare Journaldateien. Ab v2.4.7 kann Fail2Ban alternativ aus einer Logdatei gelesen werden; SSH benötigt weiterhin das Journal.</li>
     <li><strong>Docker:</strong> benötigt den ausdrücklich aktivierten Docker-Socket-Zugriff.</li>
     <li><strong>Wiederholung:</strong> Ereigniscursor bleiben über Neustarts erhalten.</li>
     <li><strong>Begrenzung:</strong> Bereits veraltete oder vom Quellsystem verworfene Ereignisse können nicht rekonstruiert werden.</li>
   </ul>
+  <h2 id="fail2ban">Fail2Ban-Meldungen und Logdatei (ab v2.4.7)</h2>
+  <p>Aktiviere einen Anbieter unter <strong>Benachrichtigungen</strong> und wähle <strong>Fail2Ban Ban/Unban</strong>. Die Meldungen nennen Host, Jail und IP-Adresse. Ab v2.4.7 kann der Agent statt des Journals eine ausdrücklich konfigurierte Fail2Ban-Logdatei lesen:</p>
+  <CodeBlock title="Agent-Umgebung (nativ)" language="env" code={`NODESENTINEL_FAIL2BAN_LOG_PATH=/var/log/fail2ban.log`} />
+  <p>Der Pfad muss absolut und für den Agent-Dienstbenutzer lesbar sein. Bei Containern sind Pfad, schreibgeschützter Verzeichnismount und passende Zeitzone nötig; siehe <a href="/docs/docker/#fail2ban-log">Docker-Anleitung</a>. Die Dateiquelle ersetzt nur für Fail2Ban das Journal. Der Fail2Ban-Socket und <code>NODESENTINEL_ENABLE_FAIL2BAN</code> sind für Ereignismeldungen nicht erforderlich; für die separate Statusabfrage gelten deren eigene Voraussetzungen.</p>
+  <p>Die aktuelle Datei und die unkomprimierte Rotation <code>.1</code> werden bis jeweils 64 MiB gelesen. Ältere oder komprimierte Rotationen werden nicht gelesen; bei längeren Ausfällen oder schneller Rotation können Ereignisse fehlen. Agent und Log müssen dieselbe Zeitzone verwenden. Fehlende Leserechte, Dateien oder nicht unterstützte Formate stehen im Agent-Log.</p>
+  <div class="callout warning"><strong>Umstieg prüfen</strong><p>Teste eine Sperrung und Entsperrung durchgängig bis zum gewünschten Anbieter, bevor du eine bestehende Fail2Ban-Telegram-Aktion entfernst. Bei teilweisen Zustellfehlern können Wiederholungen doppelte Meldungen erzeugen.</p></div>
 </DocsLayout>
