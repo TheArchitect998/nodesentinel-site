@@ -58,4 +58,8 @@ docker compose -f compose.agent.yaml up -d`} />
     <li>Ein Testalarm erreicht den gewünschten Kanal.</li>
     <li>Die Dashboard- und Agent-Konfigurationsdateien sind nicht für andere Benutzer lesbar.</li>
   </ul>
+
+  <h2>Dashboard als Web-App installieren</h2>
+  <p>Öffne das Dashboard auf deinem Linux-Desktop in einem unterstützten Chromium-basierten Browser. Wähle in der Adressleiste oder im Browsermenü <strong>Installieren</strong> beziehungsweise <strong>App installieren</strong> und bestätige. Der Browser richtet eine Verknüpfung mit NodeSentinel-Icon ein; das Dashboard öffnet sich anschließend in einem eigenen Fenster. Die Einbindung ins Anwendungsmenü hängt von Browser und Desktop-Umgebung ab.</p>
+  <p>Für die Installation ist HTTPS erforderlich; <code>localhost</code> ist für lokale Tests ausgenommen. Firefox unterstützt die Installation von Web-Apps auf dem Desktop derzeit nicht nativ. Die Web-App benötigt weiterhin die Verbindung zum Dashboard und bietet keinen Offline-Betrieb. Sie ersetzt keine native Anwendung.</p>
 </DocsLayout>

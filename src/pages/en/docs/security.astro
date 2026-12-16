@@ -24,7 +24,7 @@ import CodeBlock from '../../../components/CodeBlock.astro';
   <h2>Agent permissions</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Access</th><th>Purpose</th><th>Default</th></tr></thead>
-    <tbody><tr><td>Read-only /proc</td><td>CPU, RAM and kernel metrics</td><td>On</td></tr><tr><td>Read-only /</td><td>Host filesystem usage</td><td>Off</td></tr><tr><td>Docker socket</td><td>Container status, metrics and events</td><td>Off, root-equivalent</td></tr><tr><td>Journal</td><td>SSH and Fail2Ban events</td><td>Off</td></tr><tr><td>NET_ADMIN and UFW</td><td>Firewall status</td><td>Off</td></tr><tr><td>Fail2Ban socket</td><td>Fail2Ban status and events</td><td>Off</td></tr></tbody>
+    <tbody><tr><td>Read-only /proc</td><td>CPU, RAM and kernel metrics</td><td>On</td></tr><tr><td>Read-only /</td><td>Host filesystem usage</td><td>Off</td></tr><tr><td>Docker socket</td><td>Container status, metrics and events</td><td>Off, root-equivalent</td></tr><tr><td>Journal</td><td>SSH and Fail2Ban events</td><td>Off</td></tr><tr><td>NET_ADMIN and UFW</td><td>Firewall status</td><td>Off</td></tr><tr><td>Fail2Ban socket</td><td>Fail2Ban status</td><td>Off; permits administrative commands</td></tr><tr><td>Fail2Ban log file (since v2.4.7)</td><td>Ban/unban events</td><td>Off; read access to logs</td></tr></tbody>
   </table></div>
 
   <h2>Legacy HTTP agents</h2>
@@ -38,4 +38,7 @@ chmod 600 agent.key`} />
   <div class="callout warning"><strong>Trust boundaries</strong><p>The Docker socket, write access to host paths, NET_ADMIN, and Fail2Ban or UFW helpers significantly change the security boundary. Run only trusted images and evaluate each source individually.</p></div>
   <h2>OIDC and user permissions (v2.4.5)</h2>
   <p>Only pre-provisioned users with verified email addresses can sign in with OIDC. Administrators manage roles and server access; regular users see only assigned servers. Protect the local administrator login as an emergency login and keep the OIDC client secret and backups confidential. See the <a href="/en/docs/configuration/#oidc">OIDC guide</a> for setup and limitations.</p>
+  <h2>Local users and administrator OIDC (since v2.4.7)</h2>
+  <p>Transfer initial passwords privately; users must replace them at first sign-in. Password resets revoke the affected local account's sessions. Only the main administrator can link their OIDC email by confirming the local administrator password; emails already assigned to OIDC users are not taken over automatically. Keep the local administrator password as an emergency login.</p>
+  <p>The optional Fail2Ban file source does not require the control socket. A container mount may expose other sensitive logs and IP addresses. Restrict access where possible and note the <a href="/en/docs/notifications/#fail2ban">log collection limitations</a>.</p>
 </DocsLayout>

@@ -36,12 +36,24 @@ NODESENTINEL_OIDC_CLIENT_ID=nodesentinel
 NODESENTINEL_OIDC_CLIENT_SECRET=replace-with-client-secret
 NODESENTINEL_OIDC_REDIRECT_URL=https://monitor.example.com/api/auth/oidc/callback`} />
   <p>Eine unvollständige OIDC-Konfiguration verhindert den Start. Beim bereitgestellten Compose-Stack stehen diese Werte in der geschützten <code>.env</code> neben <code>compose.yaml</code>; schütze die Datei mit <code>chmod 600 .env</code> und committe sie nicht. Nach Änderungen den Container mit <code>docker compose up -d dashboard</code> neu erstellen; ein bloßer Restart übernimmt keine geänderten Compose-Umgebungsvariablen. Bei nativer Installation die Variablen in der geschützten systemd-Dienstumgebung setzen und den Dienst neu starten.</p>
+  <p>Bei Pocket ID ist die Issuer-URL die HTTPS-Basisadresse von Pocket ID, nicht die Discovery-URL. Registriere einen vertraulichen Client mit Client-Secret, gib die gewünschten Nutzer oder Gruppen frei und verwende die Dashboard-Callback-URL exakt wie oben. Die Issuer-Adresse muss auch aus dem Dashboard-Container erreichbar sein. Bei Dockhand gehören die Werte in die Stack-<code>.env</code>; die Compose-Datei muss sie zusätzlich unter <code>dashboard → environment</code> an den Container übergeben. Listen- und Mapping-Schreibweise in einem <code>environment</code>-Block nicht mischen.</p>
   <ol start="3">
     <li>Melde dich lokal als Administrator an und lege unter <strong>Nutzerverwaltung</strong> die verifizierte E-Mail-Adresse vorab an. Wähle Rolle, Status und für normale Nutzer die zugewiesenen Server.</li>
     <li>Der Nutzer meldet sich über <strong>Mit OIDC anmelden</strong> an. Bei der ersten erfolgreichen Anmeldung wird das Konto an die Identität des Anbieters gebunden.</li>
   </ol>
   <p>Administratoren haben Zugriff auf alle konfigurierten Server und Einstellungen. Normale Nutzer sehen ausschließlich zugewiesene Server, deren Verlauf und Ereignisse; sie können weder Server hinzufügen noch globale Einstellungen ändern. Zuweisungs- und Rollenänderungen sowie Deaktivierungen gelten bei der nächsten API-Anfrage. Änderungen an Agenten selbst bleiben Aufgabe des Administrators in der Dashboard-Konfiguration.</p>
   <div class="callout warning"><strong>Identität und Zugang schützen</strong><p>Schütze Client-Secret, lokale Administratoranmeldung und State-Verzeichnis. OIDC-Nutzer und ihre Identitätsbindung liegen in den Einstellungen; Backups enthalten sensible Daten. Sitzungen liegen im Arbeitsspeicher und enden bei einem Dashboard-Neustart. Weitere Hinweise zu HTTPS und vertrauenswürdigen Proxys stehen unter <a href="/docs/reverse-proxy/">HTTPS &amp; Proxy</a>.</p></div>
+
+  <h2 id="lokale-nutzer">Lokale Nutzer und Hauptadministrator (ab v2.4.7)</h2>
+  <p>Ab v2.4.7 meldet sich der bestehende lokale Administrator mit dem Benutzernamen <code>admin</code> und seinem bisherigen Dashboard-Passwort an. OIDC bleibt optional und bestehende OIDC-Konten bleiben erhalten.</p>
+  <ol>
+    <li>Melde dich als Administrator an und lege unter <strong>Nutzerverwaltung → Lokale Nutzer</strong> Benutzername, Anzeigename, Rolle, Serverzuweisungen und ein Erstpasswort fest.</li>
+    <li>Übermittle das Erstpasswort vertraulich. Bei der ersten Anmeldung muss der Nutzer sein eigenes neues Passwort setzen und sich erneut anmelden, bevor er auf das Dashboard zugreifen kann.</li>
+    <li>Änderungen an Rolle, Status und Serverzuweisungen wirken bei der nächsten API-Anfrage. Ein zurückgesetztes Passwort macht bestehende Sitzungen des lokalen Nutzers ungültig und erfordert erneut einen Passwortwechsel.</li>
+  </ol>
+  <p>Benutzernamen bestehen aus 3 bis 64 ASCII-Buchstaben, Ziffern, Punkten, Unterstrichen oder Bindestrichen, beginnen mit einem Buchstaben oder einer Ziffer und unterscheiden nicht zwischen Groß- und Kleinschreibung. <code>admin</code> ist reserviert. Passwörter benötigen 12 bis 1024 Zeichen.</p>
+  <h3>OIDC für den Hauptadministrator</h3>
+  <p>Wenn OIDC konfiguriert ist, kann der Hauptadministrator unter <strong>Einstellungen → OIDC für den Hauptadministrator</strong> seine verifizierte E-Mail-Adresse hinterlegen und mit dem lokalen Administratorpasswort bestätigen. Die erste erfolgreiche OIDC-Anmeldung verknüpft die Identität; das lokale Passwort bleibt als Notfallzugang erhalten. Eine E-Mail-Adresse, die bereits einem OIDC-Nutzer gehört, wird nicht automatisch übernommen. Gewöhnliche Nutzer werden nicht automatisch zu Administratoren.</p>
 
   <h2>Systemmetriken und Historie</h2>
   <p>Ressourcen werden einmal pro Minute gespeichert und 30 Tage aufbewahrt. Der Browser aktualisiert die Ansicht alle 15 Sekunden. Neben CPU, Arbeitsspeicher und Dateisystem zeigt NodeSentinel verfügbare Daten aus folgenden Bereichen:</p>

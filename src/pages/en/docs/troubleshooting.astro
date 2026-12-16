@@ -23,6 +23,11 @@ docker compose -f compose.agent.yaml logs --tail=100 -f agent`} />
   <CodeBlock lang="en" code={`sudo -n ufw status
 sudo -n fail2ban-client status`} />
   <p>The appropriate enable flag and required mounts or sudo rules must be set. The hardened systemd unit intentionally prevents privilege escalation through sudo; do not remove <code>NoNewPrivileges</code> without a security review.</p>
+  <h3>No Fail2Ban notifications</h3>
+  <p>Check that <strong>Fail2Ban ban/unban</strong> is selected for the provider, the agent is connected and its logs show no errors. For the optional file source, check its absolute path, read permissions, log format and timezone; containers must also see the rotation through the read-only directory mount. Successful status through the Fail2Ban socket does not prove that the event source is readable. See <a href="/en/docs/notifications/#fail2ban">setup and limitations</a>.</p>
+
+  <h2>OIDC sign-in fails</h2>
+  <p>Check that the dashboard can reach the issuer over HTTPS, the callback URL exactly matches the provider registration, and the identity supplies a verified email in its ID token. Regular users must be provisioned and enabled in NodeSentinel. Main administrator linking is available from v2.4.7 and cannot reuse an email assigned to another OIDC user.</p>
 
   <h2>Docker containers are missing</h2>
   <CodeBlock lang="en" code={`docker ps -a

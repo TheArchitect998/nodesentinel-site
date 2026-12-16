@@ -28,6 +28,11 @@ docker compose -f compose.agent.yaml logs --tail=100 -f agent`} />
   <CodeBlock code={`sudo -n ufw status
 sudo -n fail2ban-client status`} />
   <p>Das passende Enable-Flag und die nötigen Mounts oder sudo-Regeln müssen gesetzt sein. Die gehärtete systemd-Unit blockiert bewusste Privilegienerweiterung per sudo; entferne <code>NoNewPrivileges</code> nicht ohne Sicherheitsbewertung.</p>
+  <h3>Keine Fail2Ban-Benachrichtigungen</h3>
+  <p>Prüfe beim Anbieter die Auswahl <strong>Fail2Ban Ban/Unban</strong>, die Agent-Verbindung und dessen Logs. Bei der optionalen Dateiquelle müssen absoluter Pfad, Leserechte, Logformat und Zeitzone stimmen; bei Containern muss auch die Rotation im schreibgeschützten Verzeichnis sichtbar sein. Ein erfolgreicher Status über den Fail2Ban-Socket beweist nicht, dass die Ereignisquelle lesbar ist. Siehe <a href="/docs/benachrichtigungen/#fail2ban">Einrichtung und Grenzen</a>.</p>
+
+  <h2>OIDC-Anmeldung schlägt fehl</h2>
+  <p>Prüfe, ob die Issuer-URL vom Dashboard aus per HTTPS erreichbar ist, die Callback-URL beim Anbieter exakt übereinstimmt und die Identität eine verifizierte E-Mail im ID-Token liefert. Für normale Nutzer muss die E-Mail vorab in NodeSentinel angelegt und aktiviert sein. Die Hauptadministrator-Verknüpfung ist ab v2.4.7 verfügbar und darf keine bereits einem anderen OIDC-Nutzer zugewiesene Adresse verwenden.</p>
 
   <h2>Docker-Container fehlen</h2>
   <CodeBlock code={`docker ps -a
