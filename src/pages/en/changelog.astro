@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 
 const releases = [
+  { version: 'v2.4.7', date: '2026-12-16', title: 'Local sign-in and Fail2Ban', summary: 'Local users with required password changes, optional OIDC sign-in for the main administrator, a Fail2Ban log file source, an installable web app, and version and update information.', url: 'https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.7' },
   { version: 'v2.4.6', date: '2026-12-08', title: 'OIDC security update', summary: 'The indirect OIDC dependency go-jose was updated from v4.1.3 to v4.1.6 to address four reported vulnerabilities. RSA keys larger than 4096 bits are no longer accepted by default when parsing JWKs. The fix takes effect after updating the dashboard.', url: 'https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.6' },
   { version: 'v2.4.5', date: '2026-12-08', title: 'OIDC, user management, and history', summary: 'Optional OIDC sign-in for pre-provisioned users, administrator roles, and server assignments. History charts can be selected per user in the browser; the measurement table has been removed while chart printing and CSV export remain. The separate reachability notification was redesigned; pull-request CI checks Go, browser tests, and multi-architecture image builds without publishing.', url: 'https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.5' },
   { version: 'v2.4.4', date: '2026-12-02', title: 'Monitoring, history, and recovery', summary: 'Added per-sensor alert and recovery rules, daily reachability reports, pausable checks, host process monitoring, and validated backup restoration. Expanded history coverage, migration tests, and browser regression coverage.', url: 'https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.4' },
@@ -34,8 +35,19 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-US', { year: 'n
   <section class="section changelog-section">
     <div class="shell changelog-list">
       <article class="changelog-entry">
-        <div class="changelog-version"><span>v2.4.7</span><b>Current</b></div>
-        <div><h2>Local sign-in and Fail2Ban</h2><p>Local users with required password changes, optional OIDC sign-in for the main administrator, a Fail2Ban log file source, an installable web app, and version and update information.</p><a class="text-link" href="https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.7" target="_blank" rel="noreferrer">Full release notes <Icon name="external" size={15} /></a></div>
+        <div class="changelog-version"><span>v2.4.8</span><b>Current</b></div>
+        <div>
+          <h2>Docker image license information</h2>
+          <p>No new features. This release improves license compliance of the Docker images.</p>
+          <ul>
+            <li>Include the project license and Go dependency licenses in <code>/licenses</code></li>
+            <li>Add the Feather license notice for the activity icon (dashboard image)</li>
+            <li>Add OCI image labels for license and source</li>
+            <li>Add SBOM and provenance attestations to release builds</li>
+            <li>Add a manual multi-arch build workflow (amd64, arm64)</li>
+          </ul>
+          <a class="text-link" href="https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.8" target="_blank" rel="noreferrer">Full release notes <Icon name="external" size={15} /></a>
+        </div>
       </article>
       {releases.map((release) => (
         <article class="changelog-entry">
