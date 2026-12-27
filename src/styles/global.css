@@ -177,6 +177,7 @@ img, svg { display: block; }
 .changelog-version b { margin-top: 5px; padding: 5px 8px; border: 1px solid rgba(131,245,177,.3); border-radius: 99px; background: rgba(131,245,177,.08); color: var(--accent); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
 .changelog-entry h2 { margin: 0 0 12px; font-size: 25px; letter-spacing: -.035em; }
 .changelog-entry p { margin: 0 0 19px; color: var(--muted); line-height: 1.75; }
+.changelog-entry ul { margin: 0 0 19px; padding-left: 25px; color: var(--muted); line-height: 1.75; }
 .roadmap-preview-section { background: radial-gradient(circle at 15% 20%, rgba(75,205,126,.08), transparent 36%); }
 .roadmap-preview-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 85px; align-items: center; }
 .roadmap-preview-grid h2 { margin: 0; font-size: clamp(34px, 4vw, 50px); line-height: 1.08; letter-spacing: -.045em; }

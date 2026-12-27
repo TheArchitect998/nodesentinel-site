@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 
 const releases = [
+  { version: 'v2.4.7', date: '16.12.2026', title: 'Lokale Anmeldung und Fail2Ban', summary: 'Lokale Nutzer mit verpflichtendem Passwortwechsel, optionale OIDC-Anmeldung für den Hauptadministrator, eine Fail2Ban-Logdateiquelle, eine installierbare Web-App sowie Versionsanzeige und Update-Hinweise.', url: 'https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.7' },
   { version: 'v2.4.6', date: '08.12.2026', title: 'Sicherheitsupdate für OIDC', summary: 'Die indirekte OIDC-Abhängigkeit go-jose wurde von v4.1.3 auf v4.1.6 aktualisiert und behebt vier gemeldete Sicherheitslücken. RSA-Schlüssel über 4096 Bit werden beim Einlesen von JWKs standardmäßig nicht mehr akzeptiert. Die Korrektur wird nach dem Dashboard-Update wirksam.', url: 'https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.6' },
   { version: 'v2.4.5', date: '08.12.2026', title: 'OIDC, Nutzerverwaltung und Verlaufsansicht', summary: 'Optionale OIDC-Anmeldung für vorab angelegte Nutzer, Administratorrollen und Serverzuweisungen. Verlaufskacheln lassen sich pro Nutzer im Browser auswählen; die Messwerttabelle entfällt, Diagrammdruck und CSV-Export bleiben. Die separate Erreichbarkeitsmeldung wurde überarbeitet; Pull-Request-CI prüft Go, Browser und Multi-Architektur-Image-Builds ohne Veröffentlichung.', url: 'https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.5' },
   { version: 'v2.4.4', date: '02.12.2026', title: 'Monitoring, Verlaufsdaten und Wiederherstellung', summary: 'Sensorbezogene Alarm- und Erholungsregeln, tägliche Erreichbarkeitsberichte, pausierbare Prüfungen, Prozessmonitoring für Host-Anwendungen und Backups mit validierter Wiederherstellung. Verlaufsabdeckung, Migrationstests und Browser-Regressionen wurden erweitert.', url: 'https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.4' },
@@ -32,8 +33,19 @@ const releases = [
   <section class="section changelog-section">
     <div class="shell changelog-list">
       <article class="changelog-entry">
-        <div class="changelog-version"><span>v2.4.7</span><b>Aktuell</b></div>
-        <div><h2>Lokale Anmeldung und Fail2Ban</h2><p>Lokale Nutzer mit verpflichtendem Passwortwechsel, optionale OIDC-Anmeldung für den Hauptadministrator, eine Fail2Ban-Logdateiquelle, eine installierbare Web-App sowie Versionsanzeige und Update-Hinweise.</p><a class="text-link" href="https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.7" target="_blank" rel="noreferrer">Vollständige Release Notes <Icon name="external" size={15} /></a></div>
+        <div class="changelog-version"><span>v2.4.8</span><b>Aktuell</b></div>
+        <div>
+          <h2>Lizenzangaben für Docker-Images</h2>
+          <p>Keine neuen Funktionen. Dieses Release verbessert die Lizenzangaben in den Docker-Images.</p>
+          <ul>
+            <li>Projektlizenz und Lizenzen der Go-Abhängigkeiten unter <code>/licenses</code> beigelegt</li>
+            <li>Feather-Lizenzhinweis für das Aktivitäts-Icon ergänzt (Dashboard-Image)</li>
+            <li>OCI-Labels für Lizenz und Quellcode ergänzt</li>
+            <li>SBOM- und Provenance-Attestierungen für Release-Builds ergänzt</li>
+            <li>Manuell startbaren Multi-Arch-Build-Workflow ergänzt (amd64, arm64)</li>
+          </ul>
+          <a class="text-link" href="https://github.com/TheArchitect998/NodeSentinel/releases/tag/v2.4.8" target="_blank" rel="noreferrer">Vollständige Release Notes <Icon name="external" size={15} /></a>
+        </div>
       </article>
       {releases.map((release) => (
         <article class="changelog-entry">
